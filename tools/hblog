@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""hblog: read and write an app's change log in Harbor.
+
+  hblog log --app Lumen --type fix --event "Fixed crash on empty clipboard" --details "..." --version 0.3.7 --link <PR>
+  hblog list --app Lumen [--limit 25] [--type fix] [--json]
+  hblog context --app Lumen        # latest state: version, recent changes, docs. Run this BEFORE you start work.
+
+Entries are one JSON file each in ~/Harbor Agent/worklog/ (override with HARBOR_AGENT). Harbor reads that folder live.
+Entries are append-only: this tool never edits or deletes one. Standard library only.
+"""
+import argparse, datetime, json, os, re, secrets, sys
+
+ROOT = os.path.expanduser(os.environ.get("HARBOR_AGENT", "~/Harbor Agent"))
+TYPES = ["feature", "fix", "improvement", "design", "release", "legal", "website", "docs", "infra", "marketing", "decision", "other"]
+STATUSES = ["Done", "In progress", "Blocked", "Needs review"]
+MAX_BYTES = 64 * 1024
+
+
+def norm(s): return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def short(s): return re.split(r"\s[-–—]\s", s, maxsplit=1)[0]
+
+
+def same_app(a, b):
+    x, y = {norm(a), norm(short(a))} - {""}, {norm(b), norm(short(b))} - {""}
+    return bool(x & y) and "studio" not in (norm(a), norm(b))
+
+
+def folder_name(app):
+    return re.sub(r"[^a-z0-9]+", "-", short(app).lower()).strip("-") or "app"
+
+
+def parse_when(s):
+    try: return datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    except Exception: return datetime.datetime.min.replace(tzinfo=datetime.timezone.utc)
+
+
+def load():
+    d, out = os.path.join(ROOT, "worklog"), []
+    try: names = os.listdir(d)
+    except OSError: return out
+    for n in names:
+        p = os.path.join(d, n)
+        if not n.endswith(".json") or n.startswith(".") or os.path.islink(p) or not os.path.isfile(p) or os.path.getsize(p) > MAX_BYTES: continue
+        try:
+            e = json.load(open(p, encoding="utf-8"))
+            if isinstance(e, dict) and e.get("id") and e.get("event") and e.get("app"): out.append(e)
+        except Exception: continue
+    out.sort(key=lambda e: (parse_when(e.get("when", "")), e["id"]), reverse=True)
+    return out
+
+
+def fmt(e):
+    t = parse_when(e.get("when", "")).astimezone().strftime("%Y-%m-%d %H:%M")
+    kind = e.get("type") or (e.get("category") or "").lower() or "-"
+    flag = "" if (e.get("status") or "Done") == "Done" else f" [{e['status']}]"
+    return f"{t}  {kind:<11} {('v' + e['version']) if e.get('version') else '':<9} {e.get('actor', '?'):<9} {e['event']}{flag}"
+
+
+def cmd_log(a):
+    if a.type not in TYPES: sys.exit(f"--type must be one of: {', '.join(TYPES)}")
+    actor = a.actor or os.environ.get("BCLOG_ACTOR", "Claude")
+    now = datetime.datetime.now(datetime.timezone.utc)
+    if a.when:  # backfill: log something that already happened
+        try: now = datetime.datetime.fromisoformat(a.when.replace("Z", "+00:00")).astimezone(datetime.timezone.utc)
+        except ValueError: sys.exit("--when must be ISO 8601, e.g. 2026-10-26T13:41:58Z")
+    eid = a.id or f"{norm(actor) or 'agent'}-{now.strftime('%Y-%m-%dT%H-%M-%S')}-{secrets.token_hex(2)}"
+    if not re.fullmatch(r"[A-Za-z0-9._-]{1,128}", eid) or eid.startswith("."): sys.exit("--id may only use letters, digits, . _ - (max 128)")
+    ev = {"id": eid, "when": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "actor": actor, "app": a.app, "type": a.type, "status": a.status, "event": a.event.strip()}
+    for k in ("details", "version", "link", "category"):
+        v = getattr(a, k)
+        if v: ev[k] = v.strip()
+    if not ev["event"] or "\n" in ev["event"]: sys.exit("--event must be one non-empty line")
+    if re.search(r"(sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)", json.dumps(ev)):
+        sys.exit("Refusing: this looks like it contains a secret. Remove it and try again.")
+    d = os.path.join(ROOT, "worklog")
+    if os.path.islink(d) or os.path.islink(ROOT): sys.exit(f"Refusing: {d} is a symlink.")
+    os.makedirs(d, exist_ok=True)
+    data = (json.dumps(ev, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
+    if len(data) > MAX_BYTES: sys.exit("Entry too large (64 KB max). Shorten --details.")
+    final = os.path.join(d, eid + ".json")
+    if os.path.exists(final): sys.exit(f"Entry {eid} already exists (entries are never overwritten).")
+    tmp = os.path.join(d, f".tmp-{secrets.token_hex(6)}")
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, "O_NOFOLLOW", 0), 0o644)
+    with os.fdopen(fd, "wb") as f: f.write(data); f.flush(); os.fsync(f.fileno())
+    os.rename(tmp, final)
+    print(eid)
+
+
+def mine(app): return [e for e in load() if same_app(e["app"], app)]
+
+
+def cmd_list(a):
+    es = mine(a.app)
+    if a.type: es = [e for e in es if (e.get("type") or "").lower() == a.type]
+    es = es[: a.limit]
+    if a.json: print(json.dumps(es, indent=2, ensure_ascii=False)); return
+    if not es: print(f"No entries for {a.app} yet."); return
+    for e in es: print(fmt(e))
+
+
+def cmd_context(a):
+    es = mine(a.app)
+    folder = os.path.join(ROOT, "apps", folder_name(a.app))
+    ver = next((e for e in es if e.get("version")), None)
+    print(f"# {short(a.app)}: current state")
+    print(f"Latest version logged: {('v' + ver['version'] + ' (' + parse_when(ver['when']).strftime('%Y-%m-%d') + ')') if ver else 'none'}")
+    print(f"Entries: {len(es)}" + (f", newest {parse_when(es[0]['when']).strftime('%Y-%m-%d %H:%M')} UTC" if es else ""))
+    for name, label in (("product.md", "Product doc"), ("pitch.html", "Founder's pitch")):
+        p = os.path.join(folder, name)
+        print(f"{label}: {p if os.path.isfile(p) else 'MISSING (' + p + ')'}")
+    flagged = [e for e in es[:50] if (e.get("status") or "Done") != "Done"]
+    if flagged: print("\nOpen / flagged:"); [print("  " + fmt(e)) for e in flagged]
+    print(f"\nLast {a.limit} changes:")
+    if not es: print("  (none yet)")
+    for e in es[: a.limit]:
+        print("  " + fmt(e))
+        if e.get("details"): print("      " + e["details"].replace("\n", "\n      ")[:400])
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="hblog", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    l = sub.add_parser("log", help="write one change-log entry"); l.set_defaults(fn=cmd_log)
+    l.add_argument("--app", required=True, help='app name, e.g. "Lumen" or "Studio" for cross-app work')
+    l.add_argument("--event", required=True, help="one-line summary of what changed")
+    l.add_argument("--type", default="improvement", help="|".join(TYPES))
+    l.add_argument("--details"); l.add_argument("--version"); l.add_argument("--link"); l.add_argument("--category"); l.add_argument("--id"); l.add_argument("--when", help="ISO 8601 time, for backfilling past work")
+    l.add_argument("--status", default="Done", choices=STATUSES); l.add_argument("--actor", help="default: $BCLOG_ACTOR or Claude")
+    s = sub.add_parser("list", help="show recent entries for an app"); s.set_defaults(fn=cmd_list)
+    s.add_argument("--app", required=True); s.add_argument("--limit", type=int, default=25); s.add_argument("--type", choices=TYPES); s.add_argument("--json", action="store_true")
+    c = sub.add_parser("context", help="current state of an app: read this before starting work"); c.set_defaults(fn=cmd_context)
+    c.add_argument("--app", required=True); c.add_argument("--limit", type=int, default=15)
+    a = ap.parse_args(); a.fn(a)
+
+
+if __name__ == "__main__":
+    main()

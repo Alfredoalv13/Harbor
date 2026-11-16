@@ -1,0 +1,25 @@
+node_modules/
+dist/
+.build/
+__pycache__/
+.DS_Store
+# local scan of your folders and Claude conversations (private); regenerate with tools/scan_projects.py
+landscape/src/projects.generated.json
+build/
+.shots/
+mac/HarborApp/HarborMac.xcodeproj/
+
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+GoogleService-Info.plist
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+*.xcodeproj/
+.swiftpm/

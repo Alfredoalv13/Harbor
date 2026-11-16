@@ -1,0 +1,68 @@
+# Mac app as an Xcode project, so Xcode can create the iCloud (CloudKit) provisioning profile.
+# Day to day, tools/make_app.sh still builds the unsigned test app. Run: xcodegen generate
+name: HarborMac
+options:
+  bundleIdPrefix: dev.example
+  deploymentTarget: { macOS: "14.0" }
+packages:
+  Harbor:
+    path: ../Harbor
+targets:
+  HarborMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: ../Harbor/Sources/Harbor
+      - path: ../../landscape/dist
+        type: folder
+        buildPhase: resources
+      - path: ../../assets/icon/Harbor.icns
+        buildPhase: resources
+    dependencies:
+      - package: Harbor
+        product: HarborConnectors
+      - package: Harbor
+        product: HarborSync
+      - package: Harbor
+        product: HarborDesign
+      - package: Harbor
+        product: HarborMarketing
+    preBuildScripts:
+      - name: Build 3D landscape
+        basedOnDependencyAnalysis: false
+        script: |
+          export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+          cd "$SRCROOT/../../landscape" && { [ -d node_modules ] || npm ci --silent; } && npx vite build --logLevel error
+    postCompileScripts:
+      - name: Copy scanner
+        basedOnDependencyAnalysis: false
+        script: |
+          D="$TARGET_BUILD_DIR/$CONTENTS_FOLDER_PATH/Resources/scanner"; mkdir -p "$D"
+          cp "$SRCROOT/../../tools/scan_projects.py" "$SRCROOT/../../tools/parse_sessions.py" "$D/"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleName: Harbor
+        CFBundleDisplayName: Harbor
+        CFBundleIconFile: Harbor
+        CFBundleShortVersionString: "0.1"
+        CFBundleVersion: "1"
+        LSMinimumSystemVersion: "14.0"
+        LSApplicationCategoryType: public.app-category.developer-tools
+        NSHighResolutionCapable: true
+        NSAppleEventsUsageDescription: Harbor opens your Claude Code conversations.
+    entitlements:
+      path: Harbor.entitlements
+      properties:
+        com.apple.security.automation.apple-events: true
+        com.apple.developer.icloud-container-identifiers: [iCloud.dev.example.harbor]
+        com.apple.developer.icloud-services: [CloudKit]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.example.harbor
+        PRODUCT_NAME: Harbor
+        DEVELOPMENT_TEAM: ${HARBOR_TEAM_ID}
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_HARDENED_RUNTIME: YES
+        ENABLE_USER_SCRIPT_SANDBOXING: NO
+        ENABLE_APP_SANDBOX: NO

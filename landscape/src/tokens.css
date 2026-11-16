@@ -1,0 +1,92 @@
+/* Design tokens shared with the Swift apps (mac/Harbor/Sources/HarborDesign/Tokens.swift). Keep them in sync. */
+/* Harbor brand tokens. Mirrors tokens.json.
+   Dark is the default (matches the landscape app); set data-theme="light" on <html> for cream.
+   Legacy aliases at the bottom map the names landscape/src/index.css already uses, so adopting
+   this file is a drop-in: import it first, then delete the duplicate :root block. */
+
+:root {
+  /* brand */
+  --hb-ink: #1F2937;
+  --hb-cream: #F4EFE8;
+  --hb-orange: #F97316;
+  --hb-night: #0B141D;
+  --hb-orange-400: #FB923C;
+  --hb-orange-600: #EA580C;
+  --hb-orange-700: #C2410C;
+
+  /* surfaces (dark default) */
+  --hb-bg: #0B141D;
+  --hb-panel: #111E2A;
+  --hb-panel-2: #16273A;
+  --hb-line: #263A4D;
+  --hb-fg: #E8EEF4;
+  --hb-mute: #8FA3B5;
+  --hb-accent: #F97316;
+  --hb-on-accent: #0B141D;
+  --hb-accent-text: #F97316;
+  --hb-focus: #6EA8FF;
+
+  /* signals (dark-surface values) */
+  --hb-waiting: #F5B544;
+  --hb-tasks: #C58BFF;
+  --hb-pr: #6EA8FF;
+  --hb-ci: #FF6B5B;
+  --hb-dirty: #3FC9B0;
+  --hb-stale: #8FA3B5;
+
+  /* project kinds */
+  --hb-kind-mac: #6EA8FF;
+  --hb-kind-web: #3FC9B0;
+  --hb-kind-ios: #C58BFF;
+  --hb-kind-other: #8FA3B5;
+
+  /* type */
+  --hb-font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+  --hb-font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* space (4 px base) */
+  --hb-s1: 4px; --hb-s2: 8px; --hb-s3: 12px; --hb-s4: 16px; --hb-s5: 24px; --hb-s6: 32px; --hb-s7: 48px; --hb-s8: 64px;
+
+  /* shape */
+  --hb-r-chip: 9px; --hb-r-control: 10px; --hb-r-card: 12px; --hb-r-pill: 999px;
+
+  /* elevation and motion */
+  --hb-shadow-card: 0 6px 18px rgba(0,0,0,.22);
+  --hb-shadow-lifted: 0 8px 22px rgba(0,0,0,.30);
+  --hb-ease: cubic-bezier(.2,.7,.2,1);
+  --hb-t-fast: 120ms; --hb-t-base: 160ms;
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --hb-bg: #F4EFE8;
+  --hb-panel: #FBF8F3;
+  --hb-panel-2: #EAE3D8;
+  --hb-line: #D9D1C4;
+  --hb-fg: #1F2937;
+  --hb-mute: #5B6472;
+  --hb-accent: #F97316;
+  --hb-on-accent: #1F2937;
+  --hb-accent-text: #C2410C;   /* orange as TEXT on cream; #F97316 is 2.45:1 and fails */
+  --hb-focus: #1D4ED8;
+
+  --hb-waiting: #854D0E;
+  --hb-tasks: #7C3AED;
+  --hb-pr: #1D4ED8;
+  --hb-ci: #B91C1C;
+  --hb-dirty: #0F766E;
+  --hb-stale: #5B6472;
+
+  --hb-shadow-card: 0 6px 18px rgba(31,41,55,.10);
+  --hb-shadow-lifted: 0 8px 22px rgba(31,41,55,.16);
+  color-scheme: light;
+}
+
+/* Legacy aliases (names used by landscape/src/index.css today) */
+:root {
+  --bg: var(--hb-bg); --panel: var(--hb-panel); --panel2: var(--hb-panel-2); --line: var(--hb-line);
+  --fg: var(--hb-fg); --mute: var(--hb-mute);
+  --amber: var(--hb-waiting); --blue: var(--hb-pr); --teal: var(--hb-dirty); --red: var(--hb-ci);
+  --display: var(--hb-font-display); --mono: var(--hb-font-mono);
+}
