@@ -23,6 +23,8 @@ private struct GeneralSettings: View {
     @State private var scanned: Date?
     @State private var login = SMAppService.mainApp.status == .enabled
     @State private var loginError: String?
+    @State private var tourChip = true
+    @State private var tourSample = true
 
     var body: some View {
         Form {
@@ -35,6 +37,11 @@ private struct GeneralSettings: View {
                         HStack { Text(model.projects.first { $0.id == id }?.name ?? id); Text("removed").foregroundStyle(.secondary); Spacer(); Button("Restore") { model.restore(id) } }
                     }
                 }
+            }
+            Section("Onboarding") {
+                Toggle("Show the Take the tour chip on Home", isOn: $tourChip).onChange(of: tourChip) { model.onboarding.setChipEnabled(tourChip) }
+                Toggle("Show sample data until a folder is connected", isOn: $tourSample).onChange(of: tourSample) { model.onboarding.setSampleData(tourSample) }
+                HStack { Button("Replay onboarding") { WindowHider.showMain(); model.onboarding.replay() }; Text("Also in Help, Harbor tour.").font(.caption).foregroundStyle(.secondary) }
             }
             Section("Projects") {
                 LabeledContent("Folder") {
@@ -57,7 +64,7 @@ private struct GeneralSettings: View {
             }
         }
         .formStyle(.grouped)
-        .onAppear { root = model.config.root; scanned = model.config.scannedAt }
+        .onAppear { root = model.config.root; scanned = model.config.scannedAt; tourChip = model.onboarding.progress.chipEnabled; tourSample = model.onboarding.progress.sampleData }
     }
 
     private func setLogin(_ on: Bool) {

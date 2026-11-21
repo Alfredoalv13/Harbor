@@ -106,6 +106,7 @@ final class SyncCoordinator: ObservableObject {
     }
 
     func requestPublish(after delay: TimeInterval = 5) {
+        if let m = model, SampleScan.isSample(ids: m.projects.map(\.id)) { return }   // sample data never leaves this Mac
         model?.agent.requestExport(after: max(delay, 2))
         guard enabled else { return }
         pending?.cancel()

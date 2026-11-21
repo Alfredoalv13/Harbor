@@ -39,6 +39,7 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
                 header
+                OnboardingChip(model: model, onboarding: model.onboarding)
                 if model.projects.isEmpty { empty } else {
                     PulseStrip(boxes: boxes, model: model)
                     if !focus { HStack(alignment: .top, spacing: 18) { LiftedCard(boxes: boxes, model: model).frame(maxWidth: 430); CompareCard(boxes: boxes, model: model) }.frame(height: 300) }

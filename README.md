@@ -26,6 +26,7 @@ Screenshots of the three Landscape views, Home and the Marketing desk will live 
 | **Marketing** | Idea library, recording queue, calendar, posts, scoreboard, inbox, outreach, funnel, truth list and an agent feed. | [docs/guides/marketing.md](docs/guides/marketing.md) |
 | **Connections** | GitHub, Stripe, Lemon Squeezy, Plausible, Google Analytics 4 and Claude Code, all bring-your-own-account. | [docs/guides/connections.md](docs/guides/connections.md) |
 | **iPhone companion** | Read-only copy of the portfolio over your private iCloud (CloudKit). Optional. | [docs/SYNC.md](docs/SYNC.md) |
+| **First-run onboarding** | A skippable tour of every section, then setup. Replay any time from Help. | [docs/guides/onboarding.md](docs/guides/onboarding.md) |
 | **Agent bridge** | A sanitized, live export plus a write inbox so your own AI agents can read your portfolio and log work. | [docs/BOT_INSTRUCTIONS.md](docs/BOT_INSTRUCTIONS.md) |
 
 Before you connect anything you can still explore: the browser dev server shows a fictional sample portfolio, Marketing has a demo mode with invented content, and the iPhone app has a sample mode.

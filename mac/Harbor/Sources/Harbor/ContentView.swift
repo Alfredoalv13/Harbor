@@ -70,6 +70,7 @@ struct ContentView: View {
         .toolbar(removing: .sidebarToggle)
         .navigationTitle("Harbor")
         .frame(minWidth: 1000, minHeight: 640)
+        .overlay { OnboardingOverlay(onboarding: model.onboarding) }
         .onAppear {
             NSApp.setActivationPolicy(.regular); NSApp.activate(ignoringOtherApps: true)
             // Debug hooks for capturing flicker: HB_ORBIT=1 starts the slow orbit, HB_VIEW picks the view.

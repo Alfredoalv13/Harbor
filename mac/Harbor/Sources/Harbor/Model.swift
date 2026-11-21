@@ -123,7 +123,7 @@ enum SceneView: String, CaseIterable, Identifiable {
 /// App state. The scene is the source of truth for the project list; this mirrors it for native UI.
 @MainActor
 final class AppModel: ObservableObject {
-    @Published var projects: [Project] = [] { didSet { notifier.projectsChanged(old: oldValue, new: projects); sync.requestPublish() } }
+    @Published var projects: [Project] = [] { didSet { notifier.projectsChanged(old: SampleScan.isSample(ids: oldValue.map(\.id)) ? [] : oldValue, new: projects); sync.requestPublish() } }
     @Published var selectedID: String? { didSet { if oldValue != selectedID { send("bc.select(\(selectedID.map { "'\($0)'" } ?? "null"))") } } }
     @Published var view: SceneView = .archi { didSet { if oldValue != view { send("bc.setView('\(view.rawValue)')") } } }
     @Published var hour: Double = 15 { didSet { send("bc.setHour(\(hour))") } }
@@ -184,7 +184,8 @@ final class AppModel: ObservableObject {
     let sync = SyncCoordinator()
     let agent = AgentBridge()
     let marketing = MarketingModel()
-    init() { marketing.onChange = { [weak self] in self?.sync.requestPublish(after: 8) }; notifier.model = self; sync.model = self; agent.model = self; loadIcons(); sync.settingsChanged(); agent.settingsChanged() }
+    let onboarding = OnboardingController()
+    init() { onboarding.model = self; marketing.onChange = { [weak self] in self?.sync.requestPublish(after: 8) }; notifier.model = self; sync.model = self; agent.model = self; loadIcons(); sync.settingsChanged(); agent.settingsChanged() }
     func latestMetrics() -> [String: ProjectMetrics] { store.loadLatest() }
 
     weak var webView: WebViewHandle?
@@ -385,7 +386,8 @@ final class AppModel: ObservableObject {
             syncToScene(webView: webView)
             pushKeys()
             loadMapping(fromWeb: message["mapping"])
-            if config.wizardDone != true && config.root.isEmpty { wizard = "welcome" }   // first run
+            if config.wizardDone != true && config.root.isEmpty { if !onboarding.autoStartIfFirstRun() { wizard = "welcome" } }   // first run: onboarding, else the plain wizard
+            else if config.root.isEmpty { loadSampleIfEmpty() }
             pushMetrics(Array(store.loadLatest().values)); refreshMetrics(); startRefreshLoop()
             pushConfig(); detectGitHub(); pushSources(); if !config.root.isEmpty { rescan(quiet: true) }
             hidden = message["hidden"] as? [String] ?? []; removed = message["removed"] as? [String] ?? []

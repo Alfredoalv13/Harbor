@@ -17,7 +17,7 @@ cd ../mac/Harbor && swift run Harbor
 
 ## 2. First launch
 
-Open the app. The welcome wizard (also reachable from **Connections**) walks through the sources in a sensible order. You can skip everything and add sources later. Nothing is uploaded anywhere; see [SECURITY.md](../SECURITY.md).
+Open the app. A skippable tour of every section comes first ([guides/onboarding.md](guides/onboarding.md)), then the setup wizard below. The welcome wizard (also reachable from **Connections**) walks through the sources in a sensible order. You can skip everything and add sources later. Nothing is uploaded anywhere; see [SECURITY.md](../SECURITY.md).
 
 1. **Folders**: choose the folder that contains one sub-folder per project (for example `~/Projects`), and the GitHub user or organisation names that own your repos. Press *Test connection*, then *Scan now*. macOS asks once for permission to read Desktop/Documents folders.
 2. **Claude Code** (optional): nothing to paste. Harbor reads conversation metadata from `~/.claude/projects`.
