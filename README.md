@@ -3,9 +3,15 @@
 **A Mac and iPhone ops center for people who build many things at once.**
 Harbor shows every project you are working on as an island, a town building or a shipping container, with its real status: commits, open pull requests, CI, unanswered Claude Code questions, open tasks, revenue and traffic. It tells you what is waiting on *you*.
 
-> "Harbor" is a working name. The whole codebase can be renamed with a single search-and-replace; see [CONTRIBUTING.md](CONTRIBUTING.md).
+![License: MIT](https://img.shields.io/badge/license-MIT-orange) ![Platform: macOS 14+](https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey) ![Status: pre-release](https://img.shields.io/badge/status-pre--release-yellow)
+
+> **Status: pre-release.** It builds and passes its tests, but there are no signed or notarized downloads yet. You build it yourself with the steps below. Forking under your own name? See [CONTRIBUTING.md](CONTRIBUTING.md#renaming-the-project).
 
 Everything runs locally. Your keys live in the macOS Keychain, scans are read-only, and nothing is sent to any server of ours (there is none).
+
+## Screenshots
+
+Screenshots of the three Landscape views, Home and the Marketing desk will live in `docs/images/` and be linked here before the first release. Until then, run `cd landscape && npm ci && npm run dev` to see the three scenes in your browser with a fictional sample portfolio.
 
 ## What is inside
 
