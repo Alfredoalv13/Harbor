@@ -137,8 +137,8 @@ private struct DepthScreen: View {
                 Text("Pick a length. Each step is one screen, and you can leave at any time.").font(.system(size: 16)).foregroundStyle(HarborColor.textSecondary)
             }
             HStack(alignment: .top, spacing: 18) {
-                option(.full, "Full tour", "Every section in 10 short steps: the three Landscape views, Home, Apps, Tasks, Marketing, Connections, iPhone and agents.", "10 STEPS", recommended: true)
-                option(.essentials, "Essentials", "Landscape, Home, Apps, Tasks and Connections. Skips Marketing, iPhone and agents. Come back to them later.", "5 STEPS")
+                option(.full, "Full tour", "Every section in 10 short steps: the three Landscape views, Home, Apps, Tasks, Marketing, Connections and the agent bridge.", "10 STEPS", recommended: true)
+                option(.essentials, "Essentials", "Landscape, Home, Apps, Tasks and Connections. Skips Marketing and the agent bridge. Come back to them later.", "5 STEPS")
                 option(.connect, "Just connect", "Skip the tour and go straight to choosing your projects folder and connecting GitHub, Stripe and the rest.", "SETUP ONLY")
             }.frame(maxWidth: 980)
             HStack {
@@ -242,7 +242,7 @@ private struct HowItWorksCard: View {
             Text(step.body).font(.system(size: 15.5)).foregroundStyle(HarborColor.text.opacity(0.85)).frame(maxWidth: 620, alignment: .leading)
             HStack(alignment: .top, spacing: 14) {
                 pillar("folder", "What it reads", "Your project folders and git history, titles and task lists from your Claude Code conversations, and the accounts you choose to connect.")
-                pillar("lock", "Where it lives", "On this Mac. Keys go to the macOS Keychain, never to files. Nothing is uploaded. The optional iPhone sync uses your own private iCloud.")
+                pillar("lock", "Where it lives", "On this Mac. Keys go to the macOS Keychain, never to files. Nothing is uploaded.")
                 pillar("eye", "What it never does", "Write to GitHub, Stripe, Lemon Squeezy or your analytics. Post anything for you. Send your data anywhere.")
             }.fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 8) { Text("Unknown is not zero.").bold(); Text("If a source is not connected, a card says Connect instead of showing a made-up number.") }

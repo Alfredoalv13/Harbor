@@ -45,7 +45,7 @@ struct EditAppSheet: View {
                 }
                 VStack(alignment: .leading, spacing: 8) {
                     HStack { Button("Choose icon…") { choose() }; Button("Use default") { reset = true; file = nil; preview = nil }.disabled(file == nil && AppIconStore.shared.data[project.id] == nil) }
-                    Text("PNG, JPG or ICNS. It is cropped square and also appears on your iPhone.").font(.system(size: 11.5)).foregroundStyle(HarborColor.textSecondary)
+                    Text("PNG, JPG or ICNS. It is cropped square.").font(.system(size: 11.5)).foregroundStyle(HarborColor.textSecondary)
                 }
             }
             VStack(alignment: .leading, spacing: 6) {
