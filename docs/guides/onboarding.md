@@ -17,7 +17,7 @@ The first time Harbor opens with nothing set up, it walks you through every sect
    | 7 | Notes and tasks |
    | 8 | Marketing |
    | 9 | Connections |
-   | 10 | Optional extras: iPhone sync and the agent bridge |
+   | 10 | Optional extra: the agent bridge |
 
 4. **Setup.** After the last step Harbor opens the setup wizard (projects folder, then each source, then your projects). Every source can be skipped and added later from Connections.
 
@@ -31,11 +31,11 @@ Esc or **Skip tour** opens a dialog:
 
 ## Sample data
 
-Until you connect a projects folder, Harbor shows a fictional portfolio so every screen has something in it. It is never saved to your Mac's scan, never published to iCloud or the agent folder, and is replaced by your own projects after the first scan. Turn it off in Settings, General, Onboarding.
+Until you connect a projects folder, Harbor shows a fictional portfolio so every screen has something in it. It is never saved to your Mac's scan, never published to the agent folder, and is replaced by your own projects after the first scan. Turn it off in Settings, General, Onboarding.
 
 ## Replaying
 
-- **Help, Harbor Tour** replays from the start or from one chapter (Landscape views, Home, Apps and dashboards, Notes and tasks, Marketing, Connections, iPhone and agents).
+- **Help, Harbor Tour** replays from the start or from one chapter (Landscape views, Home, Apps and dashboards, Notes and tasks, Marketing, Connections, Agent bridge).
 - **Settings, General, Onboarding** has *Replay onboarding* and the switches for the chip and for sample data.
 - **Help, Reset Onboarding Progress** forgets what you did, so the tour offers itself on the next launch.
 

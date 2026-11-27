@@ -8,7 +8,6 @@ struct SettingsView: View {
         TabView {
             GeneralSettings(model: model).tabItem { Label("General", systemImage: "gearshape") }
             NotificationSettings(model: model).tabItem { Label("Notifications", systemImage: "bell") }
-            PhoneSettings(model: model, sync: model.sync).tabItem { Label("iPhone", systemImage: "iphone") }
             AgentSettings(model: model, agent: model.agent).tabItem { Label("Agents", systemImage: "cpu") }
             DataSettings(model: model).tabItem { Label("Data", systemImage: "externaldrive") }
         }
@@ -142,44 +141,6 @@ private struct DataSettings: View {
             }
             Section("Files") {
                 Button("Show data folder in Finder") { NSWorkspace.shared.activateFileViewerSelecting([AppPaths.support]) }
-            }
-        }
-        .formStyle(.grouped)
-    }
-}
-
-private struct PhoneSettings: View {
-    @ObservedObject var model: AppModel
-    @ObservedObject var sync: SyncCoordinator
-    @AppStorage(Prefs.syncOn) private var on = false
-    @AppStorage(Prefs.syncQuestionText) private var questionText = true
-    @AppStorage(Prefs.syncDocs) private var docs = true
-    @AppStorage(Prefs.syncMarketing) private var marketingSync = true
-
-    var body: some View {
-        Form {
-            Section("Show Harbor on your iPhone") {
-                Toggle("Sync through iCloud", isOn: $on).disabled(!SyncCoordinator.available)
-                    .onChange(of: on) { sync.settingsChanged() }
-                if !SyncCoordinator.available {
-                    Text("This build has no iCloud access. Sync needs the app signed with the iCloud entitlement (tools/Entitlements.cloudkit.plist).")
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-                Toggle("Include the text of Claude's questions", isOn: $questionText).disabled(!on)
-                    .onChange(of: questionText) { sync.requestPublish(after: 0.5) }
-                Toggle("Include change logs, product docs and pitches", isOn: $docs).disabled(!on)
-                    .onChange(of: docs) { sync.requestPublish(after: 0.5) }
-                Toggle("Include Marketing (ideas, calendar, posts, comments, funnel)", isOn: $marketingSync).disabled(!on)
-                    .onChange(of: marketingSync) { sync.requestPublish(after: 0.5) }
-                Text("Only counts, titles, short excerpts and revenue and traffic totals are sent, encrypted, to your private iCloud. API keys, code and customer data never leave this Mac. With question text off, the phone shows that a question exists but not what it says.")
-                    .font(.caption).foregroundStyle(.secondary)
-            }
-            Section("Status") {
-                Button("Send everything to the phone again") { sync.republishAll() }.disabled(!on)
-                LabeledContent("State") { Text(sync.status).foregroundStyle(sync.failed ? Color.red : Color.secondary) }
-                if let t = sync.lastPublished { LabeledContent("Last update") { Text(t.formatted(date: .omitted, time: .shortened)).foregroundStyle(.secondary) } }
-                if let c = sync.lastCounts { LabeledContent("Last change") { Text("\(c.saved) sent, \(c.deleted) removed, \(c.unchanged) unchanged").foregroundStyle(.secondary) } }
-                Button("Update now") { Task { await sync.publishNow() } }.disabled(!sync.enabled)
             }
         }
         .formStyle(.grouped)

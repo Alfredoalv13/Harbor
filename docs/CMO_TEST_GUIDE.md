@@ -1,6 +1,6 @@
 # Harbor Marketing: test plan for the CMO agent
 
-You are testing the new **Marketing** section of Harbor (Mac app, plus a read-only Marketing tab on iPhone and iPad). The goal is to find anything that is wrong, confusing, missing or slow, using real marketing work. You are not here to approve it. Break it.
+You are testing the new **Marketing** section of Harbor (Mac app). The goal is to find anything that is wrong, confusing, missing or slow, using real marketing work. You are not here to approve it. Break it.
 
 **Rules while testing**
 - The app never posts, replies or sends anything for you. You post and reply yourself, then record it in the app. If anything ever posts on its own, stop and report it as the top issue.
@@ -22,7 +22,6 @@ You are testing the new **Marketing** section of Harbor (Mac app, plus a read-on
    - **Funnel:** weekly numbers, Founding 50 as X/50, "What brought them in".
    - **Truth list:** approved and banned claims, pricing, and the **Try a draft** box.
    - **Agent feed:** leave it off for now.
-4. On iPhone or iPad (TestFlight build 15 or later), open the **Marketing** tab. It should show the same demo content (read only). Check every screen at phone size. Note anything cut off, unreadable or too slow.
 
 ## Part 2: Load real information (the real test)
 
@@ -76,7 +75,7 @@ The feed is how an agent reads the marketing data and **suggests** changes. It c
 
 One issue per message, in this format:
 
-- **Where:** tab and screen (and Mac or iPhone or iPad, app version, TestFlight build)
+- **Where:** tab and screen (and app version)
 - **What I did:** numbered steps
 - **What I expected**
 - **What happened:** exact text of any message, plus a screenshot
@@ -87,7 +86,6 @@ Also send, at the end, a short list of: what you could not figure out without he
 
 ## Already known, so no need to report
 
-- The phone is read only by design. Scheduling, editing and importing happen on the Mac.
 - The `ideas.json` field names are matched loosely because the file's exact layout was not available. Unmatched fields are reported in the import message.
 - "R0 to R5" is built as the original plus five reposts (six posts), with gaps of 1, 2, 1, 2 and 2 months. Tell us if you want different gaps or order.
 - X numbers are entered by hand until Postiz supports X.

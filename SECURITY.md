@@ -6,8 +6,8 @@ Please do **not** open a public issue for a security problem. Use GitHub's priva
 
 ## Design principles
 
-- **Local first.** Harbor has no backend. Scans, caches and settings stay on your Mac. The optional iPhone sync uses *your* private CloudKit database with encrypted fields; the maintainers never see your data.
-- **Secrets in the Keychain only.** API keys and tokens are stored through `HarborConnectors/Keychain.swift` and are never written to files, logs, snapshots, the agent export or the iPhone sync. The repository contains no real credentials; tests use obviously fake values such as `rk_live_SECRET123abc`.
+- **Local first.** Harbor has no backend. Scans, caches and settings stay on your Mac. The maintainers never see your data.
+- **Secrets in the Keychain only.** API keys and tokens are stored through `HarborConnectors/Keychain.swift` and are never written to files, logs, snapshots, or the agent export. The repository contains no real credentials; tests use obviously fake values such as `rk_live_SECRET123abc`.
 - **Read-only integrations.** Stripe, Lemon Squeezy, Plausible and Google Analytics connectors send read-only requests (`GET`; Google Analytics uses read-only report queries). Create *restricted* keys with the read permissions listed in the connection wizard. Lemon Squeezy keys cannot be restricted; revoke the key in Lemon Squeezy if you stop using Harbor.
 - **Redaction.** Conversation scanning stores short excerpts only, strips obvious secret patterns (`sk-`, `ghp_`, `AKIA`, PEM blocks) and never persists file contents or tool output.
 - **Agent bridge.** The export folder (`~/Harbor Agent`) is sanitized: no file paths, no keys, no transcripts. Anything an agent writes back is validated (ids, links, sizes) and only `http(s)` links are ever opened. Agent writes to Marketing are validated, logged with history and can be undone.

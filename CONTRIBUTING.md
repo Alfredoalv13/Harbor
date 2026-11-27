@@ -32,9 +32,8 @@ Handy environment variables for development: `HB_DIST` (web bundle folder), `HB_
 | `mac/Harbor/Sources/Harbor` | SwiftUI Mac app |
 | `.../HarborConnectors` | Stripe, Lemon Squeezy, Plausible, GA4 connectors, Keychain, connection tester |
 | `.../HarborMarketing` | Marketing data model, planner, importers, agent feed server |
-| `.../HarborSync` | Snapshot contract, CloudKit, change log, agent export/inbox |
+| `.../HarborSync` | Snapshot contract, change log, agent export/inbox |
 | `.../HarborDesign` | Tokens and shared components |
-| `.../HarborMobile` | iPhone/iPad UI |
 | `landscape/` | React + three.js scenes |
 | `tools/` | Build, release, scanner and change-log scripts |
 
@@ -47,7 +46,7 @@ Handy environment variables for development: `HB_DIST` (web bundle folder), `HB_
 
 ## Renaming the project
 
-The name is intentionally a placeholder. To rename, replace `Harbor` (code, docs, bundle id `dev.example.harbor`, iCloud container `iCloud.dev.example.harbor`) and rename the `Harbor*` directories and targets. Replace `assets/icon` and `landscape/public` with your own artwork.
+The name is intentionally a placeholder. To rename, replace `Harbor` (code, docs, bundle id `dev.example.harbor`) and rename the `Harbor*` directories and targets. Replace `assets/icon` and `landscape/public` with your own artwork.
 
 ## Pull requests
 

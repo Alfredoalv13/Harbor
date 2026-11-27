@@ -10,7 +10,6 @@ Every project has a small **tasks and notes** space so the next step never lives
 - **Board** (To do / Doing / Done) or **List** layout; the choice is remembered.
 - Notes and ideas are not counted as open work; tasks that are not done are.
 - The **Marketing** tab of a project has its own list for marketing work, with tags (Asset, Content, Copy revision, Campaign, Other).
-- Items are stored locally and included in the iPhone snapshot when sync is on, so you can read them on the phone.
 - Agents can add tasks through the agent bridge inbox ([BOT_INSTRUCTIONS.md](../BOT_INSTRUCTIONS.md)); you approve or reject them.
 
 ## Open tasks across projects

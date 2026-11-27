@@ -1,6 +1,6 @@
 # Harbor
 
-**A Mac and iPhone ops center for people who build many things at once.**
+**A Mac ops center for people who build many things at once.**
 Harbor shows every project you are working on as an island, a town building or a shipping container, with its real status: commits, open pull requests, CI, unanswered Claude Code questions, open tasks, revenue and traffic. It tells you what is waiting on *you*.
 
 ![License: MIT](https://img.shields.io/badge/license-MIT-orange) ![Platform: macOS 14+](https://img.shields.io/badge/platform-macOS%2014%2B-lightgrey) ![Status: pre-release](https://img.shields.io/badge/status-pre--release-yellow)
@@ -25,17 +25,16 @@ Screenshots of the three Landscape views, Home and the Marketing desk will live 
 | **Notes and open tasks** | Per-project tasks and notes (board or list), plus the unfinished tasks and questions pulled from your Claude Code conversations. | [docs/guides/notes-and-tasks.md](docs/guides/notes-and-tasks.md) |
 | **Marketing** | Idea library, recording queue, calendar, posts, scoreboard, inbox, outreach, funnel, truth list and an agent feed. | [docs/guides/marketing.md](docs/guides/marketing.md) |
 | **Connections** | GitHub, Stripe, Lemon Squeezy, Plausible, Google Analytics 4 and Claude Code, all bring-your-own-account. | [docs/guides/connections.md](docs/guides/connections.md) |
-| **iPhone companion** | Read-only copy of the portfolio over your private iCloud (CloudKit). Optional. | [docs/SYNC.md](docs/SYNC.md) |
 | **First-run onboarding** | A skippable tour of every section, then setup. Replay any time from Help. | [docs/guides/onboarding.md](docs/guides/onboarding.md) |
 | **Agent bridge** | A sanitized, live export plus a write inbox so your own AI agents can read your portfolio and log work. | [docs/BOT_INSTRUCTIONS.md](docs/BOT_INSTRUCTIONS.md) |
 
-Before you connect anything you can still explore: the browser dev server shows a fictional sample portfolio, Marketing has a demo mode with invented content, and the iPhone app has a sample mode.
+Before you connect anything you can still explore: the first launch shows a fictional sample portfolio, and Marketing has a demo mode with invented content.
 
 ## Requirements
 
 - macOS 14 or later, Xcode 15+ / Swift 5.9+ (built and tested with Xcode 26)
 - Node 18+ (for the 3D landscape bundle)
-- Optional: `gh` (GitHub CLI), `xcodegen` (only for signed releases and the iPhone app), an Apple Developer account (only for iCloud sync to iPhone and distribution)
+- Optional: `gh` (GitHub CLI), and `xcodegen` plus an Apple Developer account only if you want to sign and notarize your own build
 
 ## Quick start
 
@@ -67,9 +66,8 @@ Keys are stored in the macOS Keychain, never in files. Harbor only issues read-o
 ## Repository layout
 
 ```
-mac/Harbor/          Swift package: the Mac app and shared libraries (design, connectors, sync, marketing, mobile)
-mac/HarborApp/       xcodegen project for signed builds with iCloud
-ios/HarborMobile/    iPhone and iPad companion (xcodegen)
+mac/Harbor/          Swift package: the Mac app and its libraries (design, connectors, sync, marketing)
+mac/HarborApp/       xcodegen project for signed builds
 landscape/           React + three.js 3D scenes (archipelago, town, port), loaded in a WKWebView
 tools/               build, release, scanner and agent change-log scripts
 docs/                guides and design documents

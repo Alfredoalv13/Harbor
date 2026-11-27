@@ -8,7 +8,7 @@ Status: v1, 2026-10-27. Every app tracked in Harbor has three living documents o
 | **Product doc** | The reference for the app: what it is, who it is for, features, how it works, stack, pricing, privacy and legal, status, roadmap, FAQ | `~/Harbor Agent/apps/<app>/product.md` | Written once, then kept true by whoever changes the app |
 | **Founder's pitch** | What the founder needs to explain every feature, the pain point, why it exists vs alternatives. One self-contained HTML file, modelled on the Lumen Founder Briefing | `~/Harbor Agent/apps/<app>/pitch.html` | Written once, updated on releases and positioning changes |
 
-The same three tabs appear on the iPhone and iPad app (read-only) when "Sync through iCloud" is on; see `docs/SYNC.md`. All three work **even when "Share with agents" is off**. Harbor only reads these files; it never edits them, except the "Log a change" button, which writes one new entry as "Me".
+All three work **even when "Share with agents" is off**. Harbor only reads these files; it never edits them, except the "Log a change" button, which writes one new entry as "Me".
 
 ## The rule for every agent
 

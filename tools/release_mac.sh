@@ -1,5 +1,5 @@
 #!/bin/bash
-# Archives the Mac app with Developer ID (iCloud production), notarizes, staples, zips and installs it.
+# Archives the Mac app with Developer ID, notarizes, staples, zips and installs it.
 # Needs the notarytool profile "harbor-notary" (see tools/notarize.sh) and Xcode signed in to the team.
 set -euo pipefail
 : "${HARBOR_TEAM_ID:?Set HARBOR_TEAM_ID to your Apple developer team id}"

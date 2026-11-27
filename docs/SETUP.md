@@ -28,18 +28,17 @@ Open the app. A skippable tour of every section comes first ([guides/onboarding.
 
 Step-by-step instructions for each service, including the exact minimum permissions, are in [guides/connections.md](guides/connections.md).
 
-## 3. Optional: iPhone companion and signed releases
+## 3. Optional: signed and notarized builds
 
-You need an Apple Developer account and `xcodegen` (`brew install xcodegen`).
+`tools/make_app.sh` makes an ad-hoc signed app, fine for your own Mac. To sign and notarize your own build you need an Apple Developer account and `xcodegen` (`brew install xcodegen`).
 
 ```bash
 cp .env.example .env     # fill in HARBOR_TEAM_ID etc., then:
 source .env
-cd mac/HarborApp && xcodegen generate     # signed Mac build with iCloud entitlements
-cd ../../ios/HarborMobile && xcodegen generate
+cd mac/HarborApp && xcodegen generate
 ```
 
-Replace the placeholder bundle id `dev.example.harbor` and iCloud container `iCloud.dev.example.harbor` with your own (search the repo for `dev.example`). Then follow [SYNC.md](SYNC.md). Release helpers: `tools/release_mac.sh`, `tools/notarize.sh`, `tools/release_ios.sh` (all read your values from environment variables).
+Replace the placeholder bundle id `dev.example.harbor` with your own (search the repo for `dev.example`). Release helpers: `tools/release_mac.sh` and `tools/notarize.sh`; both read your values from environment variables and never store them.
 
 ## 4. Optional: AI agent bridge
 

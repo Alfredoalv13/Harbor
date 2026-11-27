@@ -1,4 +1,4 @@
-# Mac app as an Xcode project, so Xcode can create the iCloud (CloudKit) provisioning profile.
+# Mac app as an Xcode project, for signed builds.
 # Day to day, tools/make_app.sh still builds the unsigned test app. Run: xcodegen generate
 name: HarborMac
 options:
@@ -55,8 +55,6 @@ targets:
       path: Harbor.entitlements
       properties:
         com.apple.security.automation.apple-events: true
-        com.apple.developer.icloud-container-identifiers: [iCloud.dev.example.harbor]
-        com.apple.developer.icloud-services: [CloudKit]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.example.harbor

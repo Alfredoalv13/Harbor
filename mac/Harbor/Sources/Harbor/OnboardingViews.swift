@@ -273,30 +273,24 @@ private struct ExtrasCard: View {
             HStack { eyebrow(Tour.eyebrow(for: step.id, depth: c.depth)); Spacer()
                 Button("Skip tour") { c.requestLeave() }.buttonStyle(.plain).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(HarborColor.textSecondary) }
             Text(step.title).font(HarborFont.display(34)).foregroundStyle(HarborColor.text)
-            HStack(alignment: .top, spacing: 16) {
-                extra("iphone", "iPhone companion", "A read-only copy of your portfolio: Today, Apps, the Landscape and Marketing. Synced through your own private iCloud, encrypted. No server in between.", "Needs your own Apple Developer build. Setup guide: docs, Phone sync.", "Sync through iCloud: off")
-                extra("folder.badge.gearshape", "Agent bridge", "Share a sanitized copy of your portfolio in a folder your own AI agent can read, and let it log work to a per-app change log. No file paths, no keys.", "Folder: Harbor Agent in your home folder. You approve anything an agent proposes.", "Share with agents: off")
-            }
-            Text("Both live in Settings. Nothing is turned on for you.").font(.system(size: 13)).foregroundStyle(HarborColor.textSecondary)
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(spacing: 10) { Image(systemName: "folder.badge.gearshape").font(.system(size: 22)).foregroundStyle(HarborColor.accentText)
+                    Text("Agent bridge").font(.system(size: 18, weight: .bold)).foregroundStyle(HarborColor.text)
+                    Text("Optional").font(.system(size: 11, weight: .bold)).padding(.horizontal, 8).padding(.vertical, 3).background(HarborColor.line, in: Capsule()) }
+                Text("Share a sanitized copy of your portfolio in a folder your own AI agent can read, and let it log work to a per-app change log. No file paths, no keys.")
+                    .font(.system(size: 14)).foregroundStyle(HarborColor.text.opacity(0.85)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
+                Text("Folder: Harbor Agent in your home folder. You approve anything an agent proposes.").font(.system(size: 12.5)).foregroundStyle(HarborColor.textSecondary).fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 8) { Capsule().fill(HarborColor.line).frame(width: 40, height: 22).overlay(alignment: .leading) { Circle().fill(.white).frame(width: 18).padding(.leading, 2) }
+                    Text("Share with agents: off").font(.system(size: 13.5, weight: .semibold)).foregroundStyle(HarborColor.text) }
+            }.padding(20).frame(maxWidth: .infinity, alignment: .topLeading)
+            .background(HarborColor.surfaceRaised, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(HarborColor.line))
+            Text("It lives in Settings, Agents. Nothing is turned on for you.").font(.system(size: 13)).foregroundStyle(HarborColor.textSecondary)
             TourFooter(c: c, step: step)
         }
-        .padding(32).frame(width: 860)
+        .padding(32).frame(width: 640)
         .background(HarborColor.surface, in: RoundedRectangle(cornerRadius: 28, style: .continuous))
         .shadow(color: .black.opacity(0.3), radius: 30, y: 12)
-    }
-    private func extra(_ symbol: String, _ title: String, _ body: String, _ note: String, _ toggle: String) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack(spacing: 10) { Image(systemName: symbol).font(.system(size: 22)).foregroundStyle(HarborColor.accentText)
-                Text(title).font(.system(size: 18, weight: .bold)).foregroundStyle(HarborColor.text)
-                Text("Optional").font(.system(size: 11, weight: .bold)).padding(.horizontal, 8).padding(.vertical, 3).background(HarborColor.line, in: Capsule()) }
-            Text(body).font(.system(size: 14)).foregroundStyle(HarborColor.text.opacity(0.85)).lineSpacing(2).fixedSize(horizontal: false, vertical: true)
-            Text(note).font(.system(size: 12.5)).foregroundStyle(HarborColor.textSecondary).fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 4)
-            HStack(spacing: 8) { Capsule().fill(HarborColor.line).frame(width: 40, height: 22).overlay(alignment: .leading) { Circle().fill(.white).frame(width: 18).padding(.leading, 2) }
-                Text(toggle).font(.system(size: 13.5, weight: .semibold)).foregroundStyle(HarborColor.text) }
-        }.padding(20).frame(maxWidth: .infinity, minHeight: 230, maxHeight: 230, alignment: .topLeading)
-        .background(HarborColor.surfaceRaised, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(RoundedRectangle(cornerRadius: 20, style: .continuous).stroke(HarborColor.line))
     }
 }
 

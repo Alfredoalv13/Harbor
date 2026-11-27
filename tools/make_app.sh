@@ -37,10 +37,6 @@ PLIST
 codesign --force --deep -s - "$APP" >/dev/null 2>&1 || true
 echo "Built: $APP"
 if [ "${1:-}" = "--install" ]; then
-  # This build is ad-hoc signed: no iCloud, so phone sync stops. Don't replace a signed install with it by accident.
-  if codesign -d --entitlements - "$HOME/Applications/Harbor.app" 2>&1 | grep -q icloud-services && [ "${2:-}" != "--force" ]; then
-    echo "Refusing: the installed app has iCloud sync and this build does not. Use tools/release_mac.sh, or add --force."; exit 1
-  fi
   mkdir -p "$HOME/Applications"; rm -rf "$HOME/Applications/Harbor.app"; cp -R "$APP" "$HOME/Applications/"
   echo "Installed: $HOME/Applications/Harbor.app"
 fi

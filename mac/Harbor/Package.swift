@@ -6,12 +6,11 @@ import PackageDescription
 // HarborConnectors holds the read-only revenue and traffic connectors (no UI), so they can be tested without the app.
 let package = Package(
     name: "Harbor",
-    platforms: [.macOS(.v14), .iOS(.v17)],
+    platforms: [.macOS(.v14)],
     products: [
         .executable(name: "Harbor", targets: ["Harbor"]),
         .library(name: "HarborConnectors", targets: ["HarborConnectors"]),
         .library(name: "HarborSync", targets: ["HarborSync"]),
-        .library(name: "HarborMobile", targets: ["HarborMobile"]),
         .library(name: "HarborDesign", targets: ["HarborDesign"]),
         .library(name: "HarborMarketing", targets: ["HarborMarketing"]),
     ],
@@ -20,11 +19,9 @@ let package = Package(
         .target(name: "HarborSync", path: "Sources/HarborSync"),
         .target(name: "HarborDesign", path: "Sources/HarborDesign"),
         .target(name: "HarborMarketing", path: "Sources/HarborMarketing"),
-        .target(name: "HarborMobile", dependencies: ["HarborSync", "HarborDesign", "HarborMarketing"], path: "Sources/HarborMobile"),
         .executableTarget(name: "Harbor", dependencies: ["HarborConnectors", "HarborSync", "HarborDesign", "HarborMarketing"], path: "Sources/Harbor"),
         .testTarget(name: "HarborMarketingTests", dependencies: ["HarborMarketing"], path: "Tests/HarborMarketingTests"),
         .testTarget(name: "HarborDesignTests", dependencies: ["HarborDesign"], path: "Tests/HarborDesignTests"),
-        .testTarget(name: "HarborMobileTests", dependencies: ["HarborMobile", "HarborSync", "HarborMarketing"], path: "Tests/HarborMobileTests"),
         .testTarget(name: "HarborSyncTests", dependencies: ["HarborSync"], path: "Tests/HarborSyncTests"),
         .testTarget(name: "HarborTests", dependencies: ["Harbor", "HarborSync"], path: "Tests/HarborTests"),
         .testTarget(name: "HarborConnectorsTests", dependencies: ["HarborConnectors"], path: "Tests/HarborConnectorsTests"),

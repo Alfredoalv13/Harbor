@@ -32,7 +32,3 @@ If you schedule with [Postiz](https://postiz.com), Harbor can read its metrics e
 ## Agent feed
 
 A server on `127.0.0.1:47615` that your agent can read from and, if you allow it, send suggestions to. Reads are read-only. Writes (ideas, flags, truth list, outreach, comments, calendar items, post records, metric updates) are validated, can be undone, and can require your approval. Expose it with a tunnel such as `cloudflared tunnel --url http://localhost:47615`. Every request needs the token shown in the app. Full reference: [../AGENT_FEED.md](../AGENT_FEED.md). A checklist for testing the whole section: [../CMO_TEST_GUIDE.md](../CMO_TEST_GUIDE.md).
-
-## iPhone
-
-A read-only Marketing tab syncs as one encrypted record when iCloud sync is on.

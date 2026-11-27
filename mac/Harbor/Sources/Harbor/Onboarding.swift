@@ -65,8 +65,8 @@ enum Tour {
                  body: "Each source unlocks specific cards: folders and Claude Code for projects and questions, GitHub for PRs and CI, Stripe or Lemon Squeezy for revenue, Plausible or Google Analytics for traffic. Keys go to your Keychain and every request is read-only.",
                  tip: "Add sources one at a time, any time. Next we set up the first two.",
                  target: .section(.connections), presentation: .coach, essential: true),
-        TourStep(id: "extras", chapter: "OPTIONAL EXTRAS", title: "Take it with you, or let an agent help.",
-                 body: "An iPhone companion and an agent bridge. Both are optional and off by default.",
+        TourStep(id: "extras", chapter: "OPTIONAL EXTRA", title: "Let your own agent help.",
+                 body: "The agent bridge is optional and off by default.",
                  tip: nil, target: .section(.connections), presentation: .modal, essential: false),
     ]
 
@@ -91,7 +91,7 @@ enum Tour {
     /// Chapters offered in Help, Harbor tour: a title and the step each one starts at.
     static let chapters: [(title: String, firstStep: String, range: String)] = [
         ("Landscape views", "archipelago", "2 to 4"), ("Home", "home", "5"), ("Apps and dashboards", "apps", "6"),
-        ("Notes and tasks", "tasks", "7"), ("Marketing", "marketing", "8"), ("Connections", "connections", "9"), ("iPhone and agents", "extras", "10"),
+        ("Notes and tasks", "tasks", "7"), ("Marketing", "marketing", "8"), ("Connections", "connections", "9"), ("Agent bridge", "extras", "10"),
     ]
 }
 
