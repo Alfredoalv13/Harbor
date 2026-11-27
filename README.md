@@ -36,6 +36,18 @@ Before you connect anything you can still explore: the first launch shows a fict
 - Node 18+ (for the 3D landscape bundle)
 - Optional: `gh` (GitHub CLI), and `xcodegen` plus an Apple Developer account only if you want to sign and notarize your own build
 
+## Download
+
+Get the latest `Harbor-<version>-macos.zip` from the [Releases page](https://github.com/Alfredoalv13/Harbor/releases). It runs on Apple Silicon and Intel Macs with macOS 14 or later.
+
+The app is **not notarized** (there is no paid developer account behind this project), so macOS blocks it the first time:
+
+1. Unzip it and drag **Harbor** to your Applications folder.
+2. Open it once. macOS says it cannot verify the app.
+3. Open **System Settings, Privacy & Security**, scroll down and press **Open Anyway** next to Harbor, then confirm.
+
+Prefer the terminal? `xattr -dr com.apple.quarantine /Applications/Harbor.app` does the same thing. Check the download against the `.sha256` file on the release page, or [build it yourself](#quick-start), which needs no trust at all.
+
 ## Quick start
 
 ```bash
