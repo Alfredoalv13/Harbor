@@ -5,7 +5,7 @@ import { labelVars } from "./labels";
 /*
  * Bridge for the native Mac shell (WKWebView). When the page runs inside the app it hides its own web UI
  * (`html.embed`), posts state to Swift through `webkit.messageHandlers.hb`, and exposes `window.hb` so Swift
- * can drive the scene: hb.setView('port'), hb.select('lumen'), hb.setHour(21), hb.setFilter('pr', false) ...
+ * can drive the scene: hb.setView('port'), hb.select('sprout'), hb.setHour(21), hb.setFilter('pr', false) ...
  */
 type Handler = { postMessage: (m: unknown) => void };
 const w = window as unknown as { webkit?: { messageHandlers?: { hb?: Handler } }; hb?: unknown };

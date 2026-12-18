@@ -69,7 +69,7 @@ public enum ChangeLog {
         return f.date(from: s)
     }
 
-    /// Lowercase letters and digits only: "Lumen - Voice to Text" and "lumen" compare alike.
+    /// Lowercase letters and digits only: "Sprout - Voice to Text" and "sprout" compare alike.
     public static func normalize(_ s: String) -> String { String(s.lowercased().unicodeScalars.filter { ($0 >= "a" && $0 <= "z") || ($0 >= "0" && $0 <= "9") }.map(Character.init)) }
 
     /// Every name an agent might use for a project: the full name, the part before " - ", and the project id.
@@ -130,7 +130,7 @@ public enum AppDocs {
 }
 
 public extension ChangeLog {
-    /// "Lumen - Voice to Text" -> "Lumen". Used for the docs folder name and in prompts.
+    /// "Sprout - Voice to Text" -> "Sprout". Used for the docs folder name and in prompts.
     static func shortName(_ name: String) -> String {
         for sep in [" - ", " – ", " — "] { if let r = name.range(of: sep) { return String(name[..<r.lowerBound]) } }
         return name
@@ -215,7 +215,7 @@ public enum ChangeLogText {
         return """
         Write the founder's pitch for "\(ChangeLog.shortName(app))" and save it as ONE self-contained HTML file at `\(root)/apps/\(folder)/pitch.html` (inline CSS and JS, no network requests, works in light and dark mode).
 
-        Use the Lumen Founder Briefing as the structural and visual template: `\(root)/apps/lumen/pitch.html` (or the original in the Lumen project folder, "Founder Briefing"). Keep its navigation, cheat sheet, Q&A search and print styles.
+        Use the Sprout Founder Briefing as the structural and visual template: `\(root)/apps/sprout/pitch.html` (or the original in the Sprout project folder, "Founder Briefing"). Keep its navigation, cheat sheet, Q&A search and print styles.
 
         Purpose: everything the founder must know to explain every feature of the app, how it works, which pain point it solves, and why it should exist instead of the alternatives. Cover: 60-second cheat sheet; say this / never say this; founder story (mark gaps instead of inventing); pitches at several lengths; plain-English explainer; how it works; technical deep dive; the numbers; pricing and guarantees; traction (honest); competition and market; audience and go-to-market; brand and voice; a long interview Q&A; risks and unverified items; glossary; sources.
 

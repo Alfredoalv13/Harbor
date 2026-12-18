@@ -1,12 +1,12 @@
 [
  {
-  "id": "lumen",
-  "name": "Lumen",
-  "folder": "Lumen",
+  "id": "sprout",
+  "name": "Sprout",
+  "folder": "Sprout",
   "moved": false,
   "stage": "shipped",
   "kind": "ios",
-  "repo": "your-handle/lumen",
+  "repo": "your-handle/sprout",
   "branch": "main",
   "commits": 296,
   "commits30d": 20,
@@ -28,7 +28,7 @@
    {
     "text": "Should the free tier include exports?",
     "sessionId": "demo-s0",
-    "cwd": "/Users/you/Projects/lumen",
+    "cwd": "/Users/you/Projects/sprout",
     "branch": "main",
     "title": "Pricing question",
     "ts": "2026-11-10T09:00:00Z",
@@ -40,7 +40,7 @@
    {
     "id": "demo-c0",
     "title": "Plan the next release",
-    "cwd": "/Users/you/Projects/lumen",
+    "cwd": "/Users/you/Projects/sprout",
     "branch": "main",
     "ts": "2026-11-12T14:20:00Z",
     "msgs": 17,

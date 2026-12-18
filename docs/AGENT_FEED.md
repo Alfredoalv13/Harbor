@@ -52,9 +52,9 @@ Matched by `id`. Approving never creates duplicates and **never changes the stat
 ```
 curl -X POST $BASE/v1/suggestions -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" -d '{
   "kind": "ideaUpsert",
-  "ideas": [{"id": "LU-001", "app": "Lumen", "category": "tips", "language": "English",
-             "hook": "Dictate a client update in airplane mode", "storyBrief": "Turn Wi-Fi off…",
-             "proof": "Airplane mode icon on screen", "formats": ["video", "mirrored", "newHook", "text"],
+  "ideas": [{"id": "SP-001", "app": "Sprout", "category": "tips", "language": "English",
+             "hook": "Water on a schedule, not on a hunch", "storyBrief": "Show the reminder arriving…",
+             "proof": "Reminder on the lock screen", "formats": ["video", "mirrored", "newHook", "text"],
              "flags": ["VERIFY"], "status": "ready"}]}'
 ```
 `category`: tips, how-tos, comparisons, myths, ai, promo. `formats`: video, mirrored, newHook, image, carousel, text. In the app, **Approve** on a batch adds all of them; **Approve all N** approves everything waiting.
@@ -63,22 +63,22 @@ curl -X POST $BASE/v1/suggestions -H "Authorization: Bearer $TOKEN" -H "Content-
 
 ```
 curl -X POST $BASE/v1/suggestions -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
-  -d '{"kind":"ideaFlag","ideaId":"LU-014","flag":"HOLD","set":true,"reason":"Pricing changed, claim is out of date"}'
+  -d '{"kind":"ideaFlag","ideaId":"SP-014","flag":"HOLD","set":true,"reason":"Pricing changed, claim is out of date"}'
 ```
 Use `"set": false` to clear. The reason is added to the idea's notes.
 
 ### truthClaim and truthPrice
 
 ```
--d '{"kind":"truthClaim","app":"Lumen","text":"Works in airplane mode, Wi-Fi off","type":"approved","note":"Verified 2026-10-27"}'
--d '{"kind":"truthPrice","app":"Lumen","plan":"Founding 50","price":"$49 once","currency":"USD","code":"FOUND50","note":"Seats 1 to 50"}'
+-d '{"kind":"truthClaim","app":"Sprout","text":"Works offline","type":"approved","note":"Verified 2026-10-27"}'
+-d '{"kind":"truthPrice","app":"Sprout","plan":"Early access","price":"$19 once","currency":"USD","code":"EARLY19","note":"Seats 1 to 50"}'
 ```
 A claim already on the list is a no-op. A price for a plan that exists with a **different** price is not applied (change it yourself in the Truth list). Banned claims are enforced at once in the content check.
 
 ### outreachItem
 
 ```
--d '{"kind":"outreachItem","platform":"reddit","url":"https://reddit.com/r/macapps/comments/abc","person":"u/sam","action":"thread","draft":"I use Lumen for that…","app":"Lumen"}'
+-d '{"kind":"outreachItem","platform":"reddit","url":"https://reddit.com/r/macapps/comments/abc","person":"u/sam","action":"thread","draft":"I use Sprout for that…","app":"Sprout"}'
 ```
 `platform`: reddit or x. `action`: thread or dm. It lands in Outreach as **To do**. A competitor on the skip list is refused at once (`422`).
 
@@ -93,7 +93,7 @@ The `comment` response includes `commentId` (the same url always gives the same 
 ### scheduleSuggestion
 
 ```
--d '{"kind":"scheduleSuggestion","ideaId":"LU-001","channel":"x","account":"@founder","datetime":"2026-11-12T15:00:00-05:00","version":"text"}'
+-d '{"kind":"scheduleSuggestion","ideaId":"SP-001","channel":"x","account":"@founder","datetime":"2026-11-12T15:00:00-05:00","version":"text"}'
 ```
 `version`: original, mirrored, newHook, text (original means video on Instagram, YouTube and TikTok, text on X and LinkedIn). The same checks as the app run when it arrives, and the results come back in `checks`:
 `block:` HOLD or a banned claim (the request is refused with `422`), `warn:` VERIFY, an unlisted price, a missing format, or X posts closer than the spacing rule (default 4 hours) to another X account's post. Approving accepts the warnings; a block is checked again at approval and fails the suggestion if it now applies.
@@ -101,9 +101,9 @@ The `comment` response includes `commentId` (the same url always gives the same 
 ### postRecord: log a post you made outside Postiz
 
 ```
--d '{"kind":"postRecord","account":"@founder","link":"https://x.com/founder/status/5","text":"Dictated this on a plane","ideaId":"LU-001","version":"text","postedAt":"2026-10-27T14:30:00-05:00"}'
+-d '{"kind":"postRecord","account":"@founder","link":"https://x.com/founder/status/5","text":"Watered everything on time today","ideaId":"SP-001","version":"text","postedAt":"2026-10-27T14:30:00-05:00"}'
 ```
-`account`: `@founder`, `@acmestudio`, `@Lumen` or any other tracked account. The same link is never added twice. If a matching item is on the calendar it is marked posted and the idea moves to Posted.
+`account`: `@founder`, `@acmestudio`, `@Sprout` or any other tracked account. The same link is never added twice. If a matching item is on the calendar it is marked posted and the idea moves to Posted.
 
 ### metricUpdate
 

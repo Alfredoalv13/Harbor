@@ -70,7 +70,7 @@ final class CardModelTests: XCTestCase {
     }
 
     func testColorIsStableAndGlyphContrastPasses() {
-        XCTAssertEqual(AppColor.index(for: "lumen"), AppColor.index(for: "lumen"))
+        XCTAssertEqual(AppColor.index(for: "sprout"), AppColor.index(for: "sprout"))
         for hex in HarborColor.appHex {
             let ink = AppColor.glyphIsDark(on: hex) ? UInt32(0x241812) : 0xFFFFFF
             XCTAssertGreaterThanOrEqual(AppColor.contrast(hex, ink), 3.0, "glyph on \(String(hex, radix: 16))")

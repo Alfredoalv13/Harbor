@@ -13,13 +13,13 @@ final class ChangeLogTests: XCTestCase {
     }
 
     func testAliasesMatchShortNameIdAndFullName() {
-        let n = "Lumen - Voice to Text", id = "lumen"
-        XCTAssertTrue(ChangeLog.matches("Lumen", name: n, id: id))
-        XCTAssertTrue(ChangeLog.matches("lumen", name: n, id: id))
-        XCTAssertTrue(ChangeLog.matches("Lumen - Voice to Text", name: n, id: id))
+        let n = "Sprout - Voice to Text", id = "sprout"
+        XCTAssertTrue(ChangeLog.matches("Sprout", name: n, id: id))
+        XCTAssertTrue(ChangeLog.matches("sprout", name: n, id: id))
+        XCTAssertTrue(ChangeLog.matches("Sprout - Voice to Text", name: n, id: id))
         XCTAssertTrue(ChangeLog.matches("Tempo", name: "Tempo - Task Timer & Productivity", id: "tempo"))
         XCTAssertTrue(ChangeLog.matches("tempo", name: "Tempo - Task Timer & Productivity", id: "tempo"))
-        XCTAssertFalse(ChangeLog.matches("Lumen Clips", name: n, id: id))
+        XCTAssertFalse(ChangeLog.matches("Sprout Clips", name: n, id: id))
         XCTAssertFalse(ChangeLog.matches("Studio", name: "Acme Studio", id: "studio"), "cross-app work belongs to no single app")
         XCTAssertFalse(ChangeLog.matches("", name: n, id: id))
     }
@@ -48,19 +48,19 @@ final class ChangeLogTests: XCTestCase {
         }
         var empty = e; empty.id = "ok-id"; empty.event = ""
         XCTAssertThrowsError(try ChangeLog.write(empty, root: r))
-        XCTAssertEqual(ChangeLog.folderName("Lumen - Voice to Text"), "lumen")
+        XCTAssertEqual(ChangeLog.folderName("Sprout - Voice to Text"), "sprout")
         XCTAssertEqual(ChangeLog.folderName("Tempo - Task Timer"), "tempo")
     }
 
     func testAppDocsBuilderMatchesAppsAndCapsSize() throws {
         let r = tmp()
-        write(#"{"id":"a","when":"2026-10-01T10:00:00Z","actor":"Claude","app":"Lumen","event":"one"}"#, "a.json", in: r)
+        write(#"{"id":"a","when":"2026-10-01T10:00:00Z","actor":"Claude","app":"Sprout","event":"one"}"#, "a.json", in: r)
         write(#"{"id":"b","when":"2026-10-02T10:00:00Z","actor":"Claude","app":"Chatter","event":"other app"}"#, "b.json", in: r)
-        write("# Product", "product.md", in: r, dir: "apps/lumen")
-        write(String(repeating: "x", count: AppDocsBuilder.maxPitchBytes + 10), "pitch.html", in: r, dir: "apps/lumen")
-        let out = AppDocsBuilder.build(projects: [("lumen", "Lumen - Voice to Text"), ("note-taker", "Chatter - Meeting Note Taker"), ("empty", "Empty")], root: r)
-        XCTAssertEqual(Set(out.map(\.projectId)), ["lumen", "note-taker"], "an app with nothing to show gets no record")
-        let v = try XCTUnwrap(out.first { $0.projectId == "lumen" })
+        write("# Product", "product.md", in: r, dir: "apps/sprout")
+        write(String(repeating: "x", count: AppDocsBuilder.maxPitchBytes + 10), "pitch.html", in: r, dir: "apps/sprout")
+        let out = AppDocsBuilder.build(projects: [("sprout", "Sprout - Voice to Text"), ("note-taker", "Chatter - Meeting Note Taker"), ("empty", "Empty")], root: r)
+        XCTAssertEqual(Set(out.map(\.projectId)), ["sprout", "note-taker"], "an app with nothing to show gets no record")
+        let v = try XCTUnwrap(out.first { $0.projectId == "sprout" })
         XCTAssertEqual(v.changes.map(\.id), ["a"]); XCTAssertEqual(v.product, "# Product")
         XCTAssertNil(v.pitch); XCTAssertEqual(v.pitchTooLarge, true)
         XCTAssertEqual(out.first { $0.projectId == "note-taker" }?.changes.map(\.id), ["b"])
@@ -77,8 +77,8 @@ final class ChangeLogTests: XCTestCase {
 
     func testDocsFolderMatchesAliasesAndRejectsSymlinkedFiles() throws {
         let r = tmp()
-        write("# Product", "product.md", in: r, dir: "apps/lumen")
-        let f = try XCTUnwrap(AppDocs.folder(root: r, name: "Lumen - Voice to Text", id: "lumen"))
+        write("# Product", "product.md", in: r, dir: "apps/sprout")
+        let f = try XCTUnwrap(AppDocs.folder(root: r, name: "Sprout - Voice to Text", id: "sprout"))
         XCTAssertNotNil(AppDocs.file(AppDocs.productFile, in: f))
         XCTAssertNil(AppDocs.file(AppDocs.pitchFile, in: f))
         try FileManager.default.createSymbolicLink(at: f.appendingPathComponent("pitch.html"), withDestinationURL: URL(fileURLWithPath: "/etc/hosts"))

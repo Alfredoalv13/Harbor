@@ -88,17 +88,17 @@ enum AgentText {
         You are responsible for mirroring these events to the Notion "Work Log" database. Harbor never pushes to Notion; it only reads this folder.
 
         ```json
-        {"id":"claude-2026-10-26T14-02-11-ab12","when":"2026-10-26T14:02:11Z","actor":"Claude","app":"Lumen","type":"fix","version":"0.3.7","status":"Done","event":"Fixed crash when the clipboard is empty","details":"Paste handler assumed a string; now guards nil.","link":"https://github.com/..."}
+        {"id":"claude-2026-10-26T14-02-11-ab12","when":"2026-10-26T14:02:11Z","actor":"Claude","app":"Sprout","type":"fix","version":"0.3.7","status":"Done","event":"Fixed crash when the clipboard is empty","details":"Paste handler assumed a string; now guards nil.","link":"https://github.com/..."}
         ```
 
-        Fields: `id` (required, globally unique, stable: it is the Notion "Event ID" and makes mirroring idempotent), `when` (ISO 8601 UTC, required), `actor` (`Claude`, `Grok Bot`, `the user`, `Other bot`), `app` (the app's name as in Harbor, e.g. `Lumen`, or `Studio` for cross-app work), `type` (`feature`, `fix`, `improvement`, `design` for UI/UX, `release`, `legal`, `website`, `docs`, `infra`, `marketing`, `decision`, `other`), `version` (optional: set on releases and whenever the version changes), `category` (older field, optional: `Coding`, `Marketing`, `Operations`, `Design`, `Research`, `Release`, `Docs`), `status` (`Done`, `In progress`, `Blocked`, `Needs review`), `event` (required, one line), `details` (optional), `link` (optional: PR, commit, post, page or file).
+        Fields: `id` (required, globally unique, stable: it is the Notion "Event ID" and makes mirroring idempotent), `when` (ISO 8601 UTC, required), `actor` (`Claude`, `Grok Bot`, `the user`, `Other bot`), `app` (the app's name as in Harbor, e.g. `Sprout`, or `Studio` for cross-app work), `type` (`feature`, `fix`, `improvement`, `design` for UI/UX, `release`, `legal`, `website`, `docs`, `infra`, `marketing`, `decision`, `other`), `version` (optional: set on releases and whenever the version changes), `category` (older field, optional: `Coding`, `Marketing`, `Operations`, `Design`, `Research`, `Release`, `Docs`), `status` (`Done`, `In progress`, `Blocked`, `Needs review`), `event` (required, one line), `details` (optional), `link` (optional: PR, commit, post, page or file).
         Never put credentials, tokens, customer data or personal file paths in an event. Log things worth finding later, not every keystroke.
 
         ### App docs: `apps/<app>/`
 
         - `apps/<app>/product.md`: the product document (what it is, target customer, features, how it works, stack, pricing, privacy and legal, status, roadmap, FAQ).
-        - `apps/<app>/pitch.html`: the founder's pitch, one self-contained HTML file in the style of the Lumen Founder Briefing.
-        `<app>` is the lowercase hyphenated app name (`lumen`, `tempo`). Verify every claim; write "Not found in repo" instead of guessing. When your change makes `product.md` wrong, fix it and log a `docs` event.
+        - `apps/<app>/pitch.html`: the founder's pitch, one self-contained HTML file in the style of the Sprout Founder Briefing.
+        `<app>` is the lowercase hyphenated app name (`sprout`, `tempo`). Verify every claim; write "Not found in repo" instead of guessing. When your change makes `product.md` wrong, fix it and log a `docs` event.
 
         ## Roadmap (not available yet)
 
