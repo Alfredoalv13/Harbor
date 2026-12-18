@@ -125,7 +125,7 @@ public enum RecordingQueue {
         return t.isEmpty ? "untitled" : t
     }
     public static func nextTake(_ idea: Idea) -> Int { (idea.takes.map(\.n).max() ?? 0) + 1 }
-    /// `LU-001_<slug>_take1.mov`
+    /// `SP-001_<slug>_take1.mov`
     public static func fileName(_ idea: Idea, take: Int? = nil) -> String {
         let id = String(idea.id.unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) || $0 == "-" || $0 == "_" }.map(Character.init))   // never a path
         return "\(id.isEmpty ? "IDEA" : id)_\(slug(idea.hook))_take\(take ?? nextTake(idea)).mov" }

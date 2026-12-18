@@ -48,6 +48,7 @@ final class OnboardingProgressTests: XCTestCase {
         p.resumeStep = "home"; XCTAssertFalse(p.shouldAutoStart)
         p = OnboardingProgress(completed: true); XCTAssertFalse(p.shouldAutoStart)
         p = OnboardingProgress(dismissed: true); XCTAssertFalse(p.shouldAutoStart)
+        p = OnboardingProgress(welcomeSeen: true); XCTAssertFalse(p.shouldAutoStart, "the welcome screen is shown once")
     }
     func testChipHidesAfterSkipForGoodOrCompletionOrWhenTurnedOff() {
         XCTAssertTrue(OnboardingProgress().chipVisible)
@@ -55,10 +56,12 @@ final class OnboardingProgressTests: XCTestCase {
         XCTAssertFalse(OnboardingProgress(completed: true).chipVisible)
         XCTAssertFalse(OnboardingProgress(chipEnabled: false).chipVisible)
         XCTAssertTrue(OnboardingProgress(resumeStep: "apps").chipVisible)
+        XCTAssertTrue(OnboardingProgress(completed: true, resumeStep: "apps").chipVisible, "a finished tour replayed in part can still be resumed")
+        XCTAssertFalse(OnboardingProgress(dismissed: true, resumeStep: "apps").chipVisible)
     }
     func testRoundTripAndUnknownResumeStepIsDropped() {
         let d = defaults()
-        let p = OnboardingProgress(completed: false, dismissed: false, resumeStep: "apps", depth: .essentials, chipEnabled: false, sampleData: false)
+        let p = OnboardingProgress(completed: false, dismissed: false, resumeStep: "apps", depth: .essentials, welcomeSeen: true, chipEnabled: false, sampleData: false)
         p.save(to: d); XCTAssertEqual(OnboardingProgress.load(from: d), p)
         d.set("a-step-that-was-removed", forKey: OnboardingProgress.Key.resume)
         XCTAssertNil(OnboardingProgress.load(from: d).resumeStep)
@@ -81,6 +84,16 @@ final class OnboardingControllerTests: XCTestCase {
         XCTAssertTrue(c.autoStartIfFirstRun()); XCTAssertEqual(c.screen, .welcome); XCTAssertTrue(c.isActive)
         let (done, _) = make(); done.skipForGood()
         XCTAssertFalse(done.autoStartIfFirstRun(), "a user who skipped for good is never interrupted")
+    }
+    func testWelcomeOpensOncePerLaunchAndOnlyUntilAnswered() {
+        let (c, d) = make()
+        XCTAssertTrue(c.autoStartIfFirstRun()); c.requestLeave(); c.keepGoing()
+        XCTAssertTrue(c.autoStartIfFirstRun(), "asking again in the same launch (scene reload) does not restart anything")
+        c.trySampleData()
+        XCTAssertNil(c.screen); XCTAssertTrue(OnboardingProgress.load(from: d).welcomeSeen)
+        let next = OnboardingController(defaults: d)
+        XCTAssertFalse(next.autoStartIfFirstRun(), "an answered welcome screen does not come back on the next launch")
+        XCTAssertTrue(next.chipVisible, "but the Take the tour chip is still there")
     }
     func testWelcomeDepthTourFlow() {
         let (c, _) = make(); c.autoStartIfFirstRun()

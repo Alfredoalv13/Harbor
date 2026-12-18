@@ -30,11 +30,11 @@ This is the shared memory for every agent. Full protocol: `docs/CHANGELOG_PROTOC
 - **Before** you work on an app: read its state. In the Harbor repo run `tools/hblog context --app "<App>"`; otherwise read the newest `~/Harbor Agent/worklog/*.json` entries whose `app` matches, and `~/Harbor Agent/apps/<app>/product.md`.
 - **After** every change that affects the app (code, bug fix, feature, UI/UX, version or release, legal, website, docs, infra, decisions): `tools/hblog log --app "<App>" --type fix --event "One line" --details "What and why" --version 1.2.3 --link <PR>`. Or write the file by hand:
 ```json
-{"id":"grokbot-2026-10-26T14-02-11-ab12","when":"2026-10-26T14:02:11Z","actor":"Grok Bot","app":"Lumen","type":"marketing","status":"Done","event":"Posted launch thread on X","details":"optional","link":"https://..."}
+{"id":"grokbot-2026-10-26T14-02-11-ab12","when":"2026-10-26T14:02:11Z","actor":"Grok Bot","app":"Sprout","type":"marketing","status":"Done","event":"Posted launch thread on X","details":"optional","link":"https://..."}
 ```
 - Path: `~/Harbor Agent/worklog/<id>.json`. Create `worklog/` if missing. Temp name then rename. Never edit or delete a written event; log a new one.
 - `id`: globally unique and stable. `when`: ISO 8601 UTC. `actor`: Claude, Grok Bot, the user, Other bot.
-- `app`: Harbor, Lumen, Lumen Clips, Lumen Press, Tempo, Goalpost, or Studio (cross-app work).
+- `app`: Harbor, Sprout, Sprout Clips, Sprout Press, Tempo, Goalpost, or Studio (cross-app work).
 - `type`: feature, fix, improvement, design (UI/UX), release, legal, website, docs, infra, marketing, decision, other. Optional `version`. Older `category` (Coding, Marketing, Operations, Design, Research, Release, Docs) is still accepted. `status`: Done, In progress, Blocked, Needs review.
 - **Then mirror it to Notion** (Harbor never pushes to Notion; you do): in the **Work Log** database inside "your Notion App Docs hub", create a row with Event=event, When=when, Actor, App, Category (or type), Status, Details, Link, Source="Local log", and **Event ID = the file's id**. First query for that Event ID and skip if it exists.
 

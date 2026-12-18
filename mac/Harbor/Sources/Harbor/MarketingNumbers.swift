@@ -32,7 +32,7 @@ struct FunnelTab: View {
                     tile("Trials started", "\(s.trialsStarted)", pct(s.trialRate) + " of visits")
                     tile("Trials activated", "\(s.trialsActivated)", pct(s.activationRate) + " of trials")
                     VStack(alignment: .leading, spacing: 6) {
-                        Text("FOUNDING 50").font(HarborFont.mono(10, weight: .bold)).foregroundStyle(HarborColor.textSecondary)
+                        Text("EARLY ACCESS").font(HarborFont.mono(10, weight: .bold)).foregroundStyle(HarborColor.textSecondary)
                         Text("\(s.foundingSold) / \(FunnelMath.foundingSeats)").font(HarborFont.display(26)).foregroundStyle(HarborColor.text)
                         ProgressView(value: Double(s.foundingSold), total: Double(FunnelMath.foundingSeats)).tint(HarborColor.accent)
                         Text("\(s.foundingLeft) seats left").font(.system(size: 11.5)).foregroundStyle(HarborColor.textSecondary)
@@ -97,7 +97,7 @@ struct WeekSheet: View {
                 Picker("App", selection: $week.app) { ForEach(mk.data.apps) { Text($0.name).tag($0.name) } } }
             Grid(alignment: .leading, horizontalSpacing: 12, verticalSpacing: 8) {
                 GridRow { f("Site visits", n(\.visits)); f("Trials started", n(\.trialsStarted)) }
-                GridRow { f("Trials activated", n(\.trialsActivated)); f("Founding 50 sold so far (of 50)", n(\.foundingSold)) }
+                GridRow { f("Trials activated", n(\.trialsActivated)); f("Early-access seats sold so far (of 50)", n(\.foundingSold)) }
                 GridRow { f("Paid conversions", n(\.paid)); f("Revenue (USD)", Binding(get: { week.revenue == 0 ? "" : String(week.revenue) }, set: { week.revenue = Double($0) ?? 0 })) }
             }
             HStack { Button("Remove", role: .destructive) { mk.edit { d in d.funnel.removeAll { $0.id == week.id } }; dismiss() }.buttonStyle(.plain).foregroundStyle(HarborColor.ci)
@@ -158,7 +158,7 @@ struct TruthTab: View {
                 }
                 MKPanel(title: "ADD A CLAIM") {
                     HStack { Picker("", selection: $newKind) { Text("Approved").tag(ClaimKind.approved); Text("Banned").tag(ClaimKind.banned) }.labelsHidden().frame(width: 120)
-                        TextField("e.g. works in airplane mode, Wi-Fi off", text: $newText).textFieldStyle(.roundedBorder); TextField("Why (optional)", text: $newNote).textFieldStyle(.roundedBorder).frame(width: 220)
+                        TextField("e.g. works offline", text: $newText).textFieldStyle(.roundedBorder); TextField("Why (optional)", text: $newNote).textFieldStyle(.roundedBorder).frame(width: 220)
                         Button("Add") { mk.edit { $0.claims.append(Claim(app: appName, kind: newKind, text: newText, note: newNote)) }; newText = ""; newNote = "" }.buttonStyle(HarborButtonStyle()).disabled(newText.trimmingCharacters(in: .whitespaces).isEmpty) }
                 }
                 MKPanel(title: "CURRENT PRICING") {
@@ -166,7 +166,7 @@ struct TruthTab: View {
                     if list.isEmpty { MKEmpty(text: "No prices listed for \(appName).") }
                     ForEach(list) { p in HStack { Text(p.plan).font(.system(size: 13, weight: .semibold)); Spacer(); Text(p.price).font(HarborFont.mono(12))
                         Button { mk.edit { d in d.prices.removeAll { $0.id == p.id } } } label: { Image(systemName: "trash") }.buttonStyle(.plain).foregroundStyle(HarborColor.textSecondary) }.foregroundStyle(HarborColor.text) }
-                    HStack { TextField("Plan, e.g. Founding 50", text: $plan).textFieldStyle(.roundedBorder); TextField("Price, e.g. $49 once", text: $price).textFieldStyle(.roundedBorder).frame(width: 180)
+                    HStack { TextField("Plan, e.g. Early access", text: $plan).textFieldStyle(.roundedBorder); TextField("Price, e.g. $49 once", text: $price).textFieldStyle(.roundedBorder).frame(width: 180)
                         Button("Add") { mk.edit { $0.prices.append(PriceEntry(app: appName, plan: plan, price: price)) }; plan = ""; price = "" }.buttonStyle(HarborButtonStyle(primary: false)).disabled(plan.isEmpty || price.isEmpty) }
                 }
                 MKPanel(title: "TRY A DRAFT") {

@@ -19,7 +19,7 @@ You are testing the new **Marketing** section of Harbor (Mac app). The goal is t
    - **Scoreboard:** change the window, read "Double down", best and worst, the grouping tabs, account medians, followers.
    - **Inbox:** edit a drafted reply, copy it, mark replied or skipped.
    - **Outreach:** open items, note the competitor flagged from the skip list.
-   - **Funnel:** weekly numbers, Founding 50 as X/50, "What brought them in".
+   - **Funnel:** weekly numbers, early-access seats as X/50, "What brought them in".
    - **Truth list:** approved and banned claims, pricing, and the **Try a draft** box.
    - **Agent feed:** leave it off for now.
 
@@ -28,19 +28,19 @@ You are testing the new **Marketing** section of Harbor (Mac app). The goal is t
 Exit demo first. Then, in this order:
 
 1. **Truth list.** (The agent can suggest entries too; see Part 3.) Enter the approved claims, banned claims and current pricing for each app. Use real ones. Then paste three real draft hooks into **Try a draft**: one clean, one with a banned claim, one with a wrong price. The banned claim must be flagged as blocking, and the wrong price as a warning.
-2. **Library.** Click **Import ideas.json…** and choose the content studio's `ideas.json` (the 279 ideas). Check:
+2. **Library.** Click **Import ideas.json…** and choose an `ideas.json` with a few hundred ideas (or generate one). Check:
    - The import message at the top: how many were added, skipped, or noted.
    - IDs, app, category, language, hook, story brief, proof and the VERIFY and HOLD flags all look right on five random ideas, including at least two Spanish ones.
    - Import the same file again. Nothing should duplicate, and any status you changed should stay.
    - **If anything is blank or wrong, this is the most important bug.** Copy the notice text and send one sanitized sample row from the file.
 3. **Statuses and queue.** Set 5 ideas to Ready. They should appear in **Record**. Mark one HOLD: it must not appear there.
 4. **Record one.** Use the teleprompter and the suggested file name. Save a clip as `~/Desktop/HarborContent/raw/<that name>`. In Record, click **Mark recorded**. The idea should move to Recorded and the take should be logged.
-5. **Calendar.** Schedule one real post per channel (X @acmestudio, X Lumen, X @founder, Instagram, LinkedIn, YouTube Shorts, TikTok). Put the two X posts 1 hour apart: you must get a spacing warning. Try scheduling a HOLD idea and an idea that uses a banned claim: both must be blocked. Plan one repost series and check the six dates are 1 to 2 months apart, with mirrored, new-hook and text versions in order.
+5. **Calendar.** Schedule one real post per channel (X @acmestudio, X Sprout, X @founder, Instagram, LinkedIn, YouTube Shorts, TikTok). Put the two X posts 1 hour apart: you must get a spacing warning. Try scheduling a HOLD idea and an idea that uses a banned claim: both must be blocked. Plan one repost series and check the six dates are 1 to 2 months apart, with mirrored, new-hook and text versions in order.
 6. **Posts.** When something really goes out, open it in the calendar and click **Mark posted** with its link. Check it lands in **Posts** and the idea becomes Posted (or Reposting for R1 and up).
 7. **Numbers.** For X posts, enter views, likes, replies, reposts, saves, profile visits, link clicks and follows at the 24h, 7d and 30d marks. Leave some boxes empty. Check that empty means "unknown", not zero. Instagram and LinkedIn numbers should arrive on their own from Postiz within 10 minutes (**Agent feed > Read now** forces it).
 8. **Inbox.** Add three comments by hand (two on X, one on LinkedIn), write replies, copy one, mark them replied and skipped. Reload the app: the state should hold.
 9. **Outreach.** Add two Reddit threads and two X people, one reply in thread and one DM. Add a competitor to the skip list, then add an outreach item for that competitor: it must be flagged.
-10. **Funnel.** Enter the last four weeks (visits, trials started, activated, Founding 50 sold, paid, revenue). Log two conversions and link one to a post and one to a thread. Check **What brought them in** and the Founding 50 bar.
+10. **Funnel.** Enter the last four weeks (visits, trials started, activated, Early access sold, paid, revenue). Log two conversions and link one to a post and one to a thread. Check **What brought them in** and the Early access bar.
 11. **Scoreboard.** After you have about 10 posts with 7-day numbers, check that best and worst are what you expect, and that any post with at least 2× the account's median gets the flag.
 
 ## Part 3: The agent feed (an outside agent reading and suggesting)
@@ -58,14 +58,14 @@ The feed is how an agent reads the marketing data and **suggests** changes. It c
 **Writing (`POST /v1/suggestions`).** Kinds: `ideaUpsert`, `ideaFlag`, `truthClaim`, `truthPrice`, `outreachItem`, `comment`, `draftReply`, `scheduleSuggestion`, `postRecord`, `metricUpdate`. Every response returns the suggestion id.
 
 **Test these, in order**
-1. **Ideas.** Have the agent send 20 ideas, then the 279 in batches. In **Agent feed > Suggestions from the agent**, a batch shows as one line ("N ideas, X new"). Click **Approve**. Check Library: ideas present, no duplicates. Send the same batch again: the response says `duplicateOf` or `existingIdeas`, and nothing changes.
+1. **Ideas.** Have the agent send 20 ideas, then a few hundred in batches. In **Agent feed > Suggestions from the agent**, a batch shows as one line ("N ideas, X new"). Click **Approve**. Check Library: ideas present, no duplicates. Send the same batch again: the response says `duplicateOf` or `existingIdeas`, and nothing changes.
 2. **Your changes survive.** Change one idea's status and hook by hand, clear its VERIFY flag, then have the agent re-send it with different text. Approve. Your status, hook and flags must be unchanged.
 3. **Flags.** The agent flags an idea HOLD with a reason. Approve. The idea shows HOLD, the reason is in its notes, and it can no longer be scheduled or queued. Then clear it the same way.
 4. **Truth list.** The agent adds a banned claim and a price. Approve. Paste a draft using the banned claim into **Try a draft**: it must block. Have it send the same plan with a different price: it must fail with a message, not change the price.
 5. **Comments and replies.** The agent sends a comment with a `url`, then a `draftReply` that uses that url. Approve both with **Approve all**: the reply appears as a draft on the comment, status still New. Nothing is sent anywhere.
 6. **Outreach.** The agent adds a Reddit thread and an X DM. They land as To do. An item for a skip-listed competitor must be refused with a 422.
 7. **Calendar.** The agent suggests a post that passes, one for a HOLD idea (must be refused with `block:`), and two X posts an hour apart on different X accounts (must come back with a `warn:` about spacing). Approve the good one and check the calendar.
-8. **X posts.** The agent records one post each for `@founder`, `@acmestudio` and `@Lumen`. Check Posts. Sending the same link twice must not add it twice.
+8. **X posts.** The agent records one post each for `@founder`, `@acmestudio` and `@Sprout`. Check Posts. Sending the same link twice must not add it twice.
 9. **Numbers.** The agent sends a metric update for an X post. Check that only the numbers it gave are set and the rest stay empty (unknown).
 10. **Reject and undo.** Reject one suggestion. Approve another, then open **Decided** and click **Undo**: what it added disappears and what it changed is restored. Confirm `GET /v1/suggestions` shows approved, rejected and undone with timestamps.
 11. **Accounts.** `GET /v1/accounts` lists all six channels' accounts (three on X) with followers and median views, and an account with no count shows no follower number rather than 0.

@@ -27,16 +27,16 @@ public struct Account: Codable, Identifiable, Hashable, Sendable {
     public init(id: String, channel: Channel, handle: String, label: String) { self.id = id; self.channel = channel; self.handle = handle; self.label = label }
     public static let defaults: [Account] = [
         Account(id: "x-acmestudio", channel: .x, handle: "@acmestudio", label: "X @acmestudio"),
-        Account(id: "x-lumen", channel: .x, handle: "Lumen", label: "X Lumen"),
+        Account(id: "x-sprout", channel: .x, handle: "Sprout", label: "X Sprout"),
         Account(id: "x-founder", channel: .x, handle: "@founder", label: "X @founder"),
-        Account(id: "instagram-lumen", channel: .instagram, handle: "lumen", label: "Instagram lumen"),
+        Account(id: "instagram-sprout", channel: .instagram, handle: "sprout", label: "Instagram sprout"),
         Account(id: "linkedin-founder", channel: .linkedin, handle: "Sam Founder", label: "LinkedIn Sam Founder"),
         Account(id: "youtube-shorts", channel: .youtube, handle: "YouTube Shorts", label: "YouTube Shorts"),
         Account(id: "tiktok", channel: .tiktok, handle: "TikTok", label: "TikTok"),
     ]
 }
 
-/// An app the content is about. `prefix` is the id prefix of its ideas (LU for Lumen).
+/// An app the content is about. `prefix` is the id prefix of its ideas (SP for Sprout).
 public struct AppInfo: Codable, Identifiable, Hashable, Sendable {
     public var id: String { prefix }
     public var prefix: String; public var name: String
@@ -104,8 +104,8 @@ public struct Take: Codable, Hashable, Sendable {
 }
 
 public struct Idea: Codable, Identifiable, Hashable, Sendable {
-    public var id: String            // LU-001
-    public var app: String           // app name, e.g. Lumen
+    public var id: String            // SP-001
+    public var app: String           // app name, e.g. Sprout
     public var category: IdeaCategory; public var language: Language
     public var hook: String; public var brief: String; public var proof: String
     public var status: IdeaStatus
@@ -241,7 +241,7 @@ public struct FunnelWeek: Codable, Identifiable, Hashable, Sendable {
     public var id: String { Self.key(weekStart, app) }
     public var weekStart: Date; public var app: String
     public var visits: Int; public var trialsStarted: Int; public var trialsActivated: Int
-    public var foundingSold: Int        // Founding 50 seats sold as of this week's end (cumulative)
+    public var foundingSold: Int        // Early-access seats sold as of this week's end (cumulative)
     public var paid: Int; public var revenue: Double
     public init(weekStart: Date, app: String, visits: Int = 0, trialsStarted: Int = 0, trialsActivated: Int = 0, foundingSold: Int = 0, paid: Int = 0, revenue: Double = 0) {
         self.weekStart = weekStart; self.app = app; self.visits = visits; self.trialsStarted = trialsStarted; self.trialsActivated = trialsActivated
@@ -250,7 +250,7 @@ public struct FunnelWeek: Codable, Identifiable, Hashable, Sendable {
 }
 
 public enum ConversionKind: String, Codable, CaseIterable, Sendable { case trial, activated, paid, founding
-    public var title: String { switch self { case .trial: "Trial started"; case .activated: "Trial activated"; case .paid: "Paid"; case .founding: "Founding 50 seat" } } }
+    public var title: String { switch self { case .trial: "Trial started"; case .activated: "Trial activated"; case .paid: "Paid"; case .founding: "Early access seat" } } }
 
 /// One conversion, linked to the post or thread that brought it in when known.
 public struct Conversion: Codable, Identifiable, Hashable, Sendable {
@@ -341,7 +341,7 @@ public struct RepostConfig: Codable, Hashable, Sendable {
 
 public struct MarketingData: Codable, Sendable {
     public var version = 1
-    public var apps: [AppInfo] = [AppInfo(prefix: "LU", name: "Lumen")]
+    public var apps: [AppInfo] = [AppInfo(prefix: "SP", name: "Sprout")]
     public var accounts: [Account] = Account.defaults
     public var ideas: [Idea] = []
     public var schedule: [ScheduledItem] = []

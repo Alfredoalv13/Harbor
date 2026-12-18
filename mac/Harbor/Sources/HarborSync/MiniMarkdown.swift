@@ -122,7 +122,7 @@ private extension String {
     }
 }
 
-/// Rules for showing a document an agent wrote (the founder's pitch is full HTML with scripts). Shared by the Mac and phone readers.
+/// Rules for showing a document an agent wrote (the founder's pitch is full HTML with scripts). Shared by the Mac and companion readers.
 public enum DocSandbox {
     public enum Decision: Equatable, Sendable { case allow, openExternally, cancel }
 

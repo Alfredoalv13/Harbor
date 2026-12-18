@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """hblog: read and write an app's change log in Harbor.
 
-  hblog log --app Lumen --type fix --event "Fixed crash on empty clipboard" --details "..." --version 0.3.7 --link <PR>
-  hblog list --app Lumen [--limit 25] [--type fix] [--json]
-  hblog context --app Lumen        # latest state: version, recent changes, docs. Run this BEFORE you start work.
+  hblog log --app Sprout --type fix --event "Fixed crash on empty clipboard" --details "..." --version 0.3.7 --link <PR>
+  hblog list --app Sprout [--limit 25] [--type fix] [--json]
+  hblog context --app Sprout        # latest state: version, recent changes, docs. Run this BEFORE you start work.
 
 Entries are one JSON file each in ~/Harbor Agent/worklog/ (override with HARBOR_AGENT). Harbor reads that folder live.
 Entries are append-only: this tool never edits or deletes one. Standard library only.
@@ -123,7 +123,7 @@ def main():
     ap = argparse.ArgumentParser(prog="hblog", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     l = sub.add_parser("log", help="write one change-log entry"); l.set_defaults(fn=cmd_log)
-    l.add_argument("--app", required=True, help='app name, e.g. "Lumen" or "Studio" for cross-app work')
+    l.add_argument("--app", required=True, help='app name, e.g. "Sprout" or "Studio" for cross-app work')
     l.add_argument("--event", required=True, help="one-line summary of what changed")
     l.add_argument("--type", default="improvement", help="|".join(TYPES))
     l.add_argument("--details"); l.add_argument("--version"); l.add_argument("--link"); l.add_argument("--category"); l.add_argument("--id"); l.add_argument("--when", help="ISO 8601 time, for backfilling past work")

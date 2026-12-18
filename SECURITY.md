@@ -2,7 +2,11 @@
 
 ## Reporting a vulnerability
 
-Please do **not** open a public issue for a security problem. Use GitHub's private "Report a vulnerability" (Security tab) on the repository, or email the maintainers at the address in the repository profile. Include steps to reproduce and the affected version. We aim to acknowledge reports within a week.
+Please do **not** open a public issue for a security problem. Report it privately through GitHub:
+
+**[Report a vulnerability](https://github.com/Alfredoalv13/Harbor/security/advisories/new)** (repository Security tab, then "Report a vulnerability")
+
+Include steps to reproduce, the affected version, and the impact you see. We aim to acknowledge a report within a week and to fix confirmed issues in the next release. Please give us a reasonable chance to fix a problem before you disclose it.
 
 ## Design principles
 

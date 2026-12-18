@@ -6,7 +6,7 @@ Status: v1, 2026-10-27. Every app tracked in Harbor has three living documents o
 |---|---|---|---|
 | **Change log** | Append-only record of everything that changes the app | `~/Harbor Agent/worklog/<id>.json` (one file per entry) | Every agent, bot and person, right after a change |
 | **Product doc** | The reference for the app: what it is, who it is for, features, how it works, stack, pricing, privacy and legal, status, roadmap, FAQ | `~/Harbor Agent/apps/<app>/product.md` | Written once, then kept true by whoever changes the app |
-| **Founder's pitch** | What the founder needs to explain every feature, the pain point, why it exists vs alternatives. One self-contained HTML file, modelled on the Lumen Founder Briefing | `~/Harbor Agent/apps/<app>/pitch.html` | Written once, updated on releases and positioning changes |
+| **Founder's pitch** | What the founder needs to explain every feature, the pain point, why it exists vs alternatives. One self-contained HTML file, modelled on the Sprout Founder Briefing | `~/Harbor Agent/apps/<app>/pitch.html` | Written once, updated on releases and positioning changes |
 
 All three work **even when "Share with agents" is off**. Harbor only reads these files; it never edits them, except the "Log a change" button, which writes one new entry as "Me".
 
@@ -32,7 +32,7 @@ One JSON file per entry: `~/Harbor Agent/worklog/<id>.json`.
   "id": "claude-2026-10-27T14-02-11-ab12",
   "when": "2026-10-27T14:02:11Z",
   "actor": "Claude",
-  "app": "Lumen",
+  "app": "Sprout",
   "type": "fix",
   "version": "0.3.7",
   "status": "Done",
@@ -47,7 +47,7 @@ One JSON file per entry: `~/Harbor Agent/worklog/<id>.json`.
 | `id` | yes | Globally unique and stable; letters, digits, `.` `_` `-`; max 128. It is also the Notion "Event ID". |
 | `when` | yes | ISO 8601 UTC. |
 | `actor` | yes | `Claude`, `Grok Bot`, `the user`, `Other bot`. |
-| `app` | yes | The app's name as Harbor shows it (`Lumen`), or its project id. `Studio` = cross-app work (shown on no single app). Names match case-insensitively and ignore the part after " - ". |
+| `app` | yes | The app's name as Harbor shows it (`Sprout`), or its project id. `Studio` = cross-app work (shown on no single app). Names match case-insensitively and ignore the part after " - ". |
 | `type` | recommended | `feature`, `fix`, `improvement`, `design` (UI/UX), `release`, `legal`, `website`, `docs`, `infra`, `marketing`, `decision`, `other`. |
 | `version` | on releases | Whenever the app's version changes. The dashboard shows the newest logged version as "Latest version". |
 | `status` | no | `Done` (default), `In progress`, `Blocked`, `Needs review`. Blocked and Needs review are flagged on the dashboard for 14 days. |
@@ -65,9 +65,9 @@ Write the file under a temporary name and rename it into `worklog/`, so Harbor n
 `tools/hblog` (Python 3, standard library only):
 
 ```bash
-tools/hblog context --app "Lumen"                       # read this first
-tools/hblog list    --app "Lumen" --limit 25 [--type fix] [--json]
-tools/hblog log     --app "Lumen" --type release --version 0.4.0 \
+tools/hblog context --app "Sprout"                       # read this first
+tools/hblog list    --app "Sprout" --limit 25 [--type fix] [--json]
+tools/hblog log     --app "Sprout" --type release --version 0.4.0 \
                     --event "Shipped 0.4.0" --details "Spanish accuracy pass" --link <url>
 ```
 
@@ -75,10 +75,10 @@ Set `BCLOG_ACTOR` to your name (default `Claude`). Set `HARBOR_AGENT` to use a d
 
 ## App docs
 
-`apps/<app>/` uses the lowercase, hyphenated short name: `lumen`, `tempo`, `harbor`. Harbor matches the folder to the project by the same names as entries (full name, the part before " - ", the project id).
+`apps/<app>/` uses the lowercase, hyphenated short name: `sprout`, `tempo`, `harbor`. Harbor matches the folder to the project by the same names as entries (full name, the part before " - ", the project id).
 
 - `product.md`: Markdown. Sections: At a glance; What it is and why it exists; Target customer; Features (table with status); How it works; Tech stack and build; Business model; Data, privacy and legal; Status and roadmap; FAQ. Write "Not found in repo" for anything you cannot verify. The app renders it with scripts off.
-- `pitch.html`: one self-contained HTML file (inline CSS and JS, no network). Follow the Lumen Founder Briefing's sections. Mark unverified claims "Unverified". Opened in the app with scripts on but no access to the app and no network (a Content-Security-Policy is injected; images must be `data:` URIs); the page can navigate nowhere but itself, and links you tap open in the browser.
+- `pitch.html`: one self-contained HTML file (inline CSS and JS, no network). Follow the Sprout Founder Briefing's sections. Mark unverified claims "Unverified". Opened in the app with scripts on but no access to the app and no network (a Content-Security-Policy is injected; images must be `data:` URIs); the page can navigate nowhere but itself, and links you tap open in the browser.
 
 Each tab has a "Copy prompt for Claude" button that produces the exact prompt to generate the file.
 

@@ -5,12 +5,12 @@ import { applyLayouts } from "./layout";
 import { PROJECTS } from "./data";
 import { LabelPrefs, loadLabels, saveLabels } from "./labels";
 
-const NKEY = "bc-nodes-v1";
+const NKEY = "hb-nodes-v1";
 function loadNodes(): ProjectNode[] { try { return JSON.parse(localStorage.getItem(NKEY) ?? "[]"); } catch { return []; } }
 function saveNodes(n: ProjectNode[]) { try { localStorage.setItem(NKEY, JSON.stringify(n)); } catch { /* private mode */ } }
 const uid = () => Math.random().toString(36).slice(2, 10);
 
-const VKEY = "bc-visibility-v1";
+const VKEY = "hb-visibility-v1";
 function loadVis(): { hidden: string[]; removed: string[] } {
   try { const j = JSON.parse(localStorage.getItem(VKEY) ?? "{}"); return { hidden: j.hidden ?? [], removed: j.removed ?? [] }; } catch { return { hidden: [], removed: [] }; }
 }
@@ -30,12 +30,12 @@ export interface SourceState { status: "connected" | "missing" | "error"; detail
 export interface TestResult { ok: boolean; message: string; testing?: boolean }
 export interface AppConfig { root: string; owners: string; scannedAt: string | null; scanning: boolean; scanError: string | null; wizardDone: boolean; platform: "mac" | "web" }
 export type Mapping = Partial<Record<"code" | "revenue" | "traffic" | "revenueRef" | "trafficRef" | "repo" | "deployUrl", string>>; // revenue/traffic hold a source id, *Ref the store, product, domain or property
-const MKEY = "bc-mapping-v1";
+const MKEY = "hb-mapping-v1";
 const miss = (detail: string): SourceState => ({ status: "missing", detail });
 /** The wizard step survives a page reload (sessionStorage), so a reload can never bounce you back to the first screen. */
-function loadWizardStep(): { step: string } | null { try { const s = sessionStorage.getItem("bc-wizard-step"); return s ? { step: s } : null; } catch { return null; } }
-function saveWizardStep(step: string | null) { try { if (step) sessionStorage.setItem("bc-wizard-step", step); else sessionStorage.removeItem("bc-wizard-step"); } catch { /* private mode */ } }
-function loadWizardDone() { try { return localStorage.getItem("bc-wizard-done") === "1"; } catch { return false; } }
+function loadWizardStep(): { step: string } | null { try { const s = sessionStorage.getItem("hb-wizard-step"); return s ? { step: s } : null; } catch { return null; } }
+function saveWizardStep(step: string | null) { try { if (step) sessionStorage.setItem("hb-wizard-step", step); else sessionStorage.removeItem("hb-wizard-step"); } catch { /* private mode */ } }
+function loadWizardDone() { try { return localStorage.getItem("hb-wizard-done") === "1"; } catch { return false; } }
 function loadMap(): Record<string, Mapping> { try { return JSON.parse(localStorage.getItem(MKEY) ?? "{}"); } catch { return {}; } }
 
 interface Settings {
@@ -116,7 +116,7 @@ export const useStore = create<State>((set) => ({
   bumpProjects: () => set((s) => ({ projectsTick: s.projectsTick + 1 })),
   wizard: loadWizardStep(),
   openWizard: (step = "welcome") => { saveWizardStep(step); set({ wizard: { step } }); },
-  closeWizard: () => { saveWizardStep(null); try { localStorage.setItem("bc-wizard-done", "1"); } catch { /* private mode */ } set((s) => ({ wizard: null, config: { ...s.config, wizardDone: true } })); },
+  closeWizard: () => { saveWizardStep(null); try { localStorage.setItem("hb-wizard-done", "1"); } catch { /* private mode */ } set((s) => ({ wizard: null, config: { ...s.config, wizardDone: true } })); },
   keys: [],
   setKeys: (keys) => set({ keys }),
   mapping: loadMap(),

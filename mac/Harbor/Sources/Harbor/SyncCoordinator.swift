@@ -6,7 +6,7 @@ import HarborSync
 import HarborMarketing
 import HarborDesign
 
-/// Turns the app's live data into the phone snapshot (pure, tested) ...
+/// Turns the app's live data into the companion snapshot (pure, tested) ...
 enum SnapshotBuilder {
     static func build(projects: [Project], metrics: [String: ProjectMetrics], nodes: [NodeItem], hidden: [String], removed: [String],
                       scannedAt: Date?, includeQuestionText: Bool, macName: String, appVersion: String, now: Date, appliedEdits: [String] = [], sharedOrder: [String] = [], orderStamp: Int = 0) -> (projects: [ProjectSnapshot], portfolio: PortfolioSnapshot) {
@@ -54,10 +54,10 @@ final class SyncCoordinator: ObservableObject {
     static var available: Bool { CloudKitStore.isAvailable }
     var enabled: Bool { UserDefaults.standard.bool(forKey: Prefs.syncOn) && Self.available }
 
-    // ---- edits from the phone ----
+    // ---- edits from the companion ----
     private var inbox: Task<Void, Never>?
     private var editToken: Data?
-    /// Ids of phone edits already applied, newest last. Kept so an edit is never applied twice, and published so the phone can drop it from its queue.
+    /// Ids of companion edits already applied, newest last. Kept so an edit is never applied twice, and published so the companion can drop it from its queue.
     private var appliedIDs: [String] = []
     private var stateLoaded = false
     private var inboxURL: URL { AppPaths.support.appendingPathComponent("edit-inbox-\(Self.environment).json") }
@@ -69,7 +69,7 @@ final class SyncCoordinator: ObservableObject {
     }
     private func saveInbox() { try? JSONEncoder().encode(InboxState(token: editToken, applied: Array(appliedIDs.suffix(500)))).write(to: inboxURL, options: .atomic) }
 
-    /// Starts checking iCloud for task and note edits made on the iPhone or iPad. Cheap: it asks only for changes since the last check.
+    /// Starts checking iCloud for task and note edits made on the another device. Cheap: it asks only for changes since the last check.
     private func startInbox() {
         guard inbox == nil else { return }
         inbox = Task { [weak self] in
@@ -122,13 +122,13 @@ final class SyncCoordinator: ObservableObject {
               let v = SecTaskCopyValueForEntitlement(task, "com.apple.developer.icloud-container-environment" as CFString, nil) as? String else { return "Development" }
         return v
     }
-    /// Sends everything again, for when the phone looks empty.
+    /// Sends everything again, for when the companion looks empty.
     func republishAll() {
         try? FileManager.default.removeItem(at: AppPaths.support.appendingPathComponent("sync-state-\(Self.environment).json"))
         publisher = nil; requestPublish(after: 0.2)
     }
 
-    /// The Marketing hub's read-only copy for the phone. Nil when switched off in Settings > iPhone.
+    /// The Marketing hub's read-only copy for the companion. Nil when switched off in Settings.
     func currentMarketing() -> MarketingBlob? {
         guard UserDefaults.standard.bool(forKey: Prefs.syncMarketing), let m = model else { return nil }
         let snap = MarketingSnapshot.build(m.marketing.store.snapshot)
@@ -136,7 +136,7 @@ final class SyncCoordinator: ObservableObject {
         return MarketingBlob(payload: payload, stable: stable)
     }
 
-    /// Change logs, product docs and pitches for the phone. Empty when the user turned them off in Settings > iPhone.
+    /// Change logs, product docs and pitches for the companion. Empty when the user turned them off in Settings.
     func currentDocs() -> [AppDocsSnapshot] {
         guard UserDefaults.standard.bool(forKey: Prefs.syncDocs), let m = model else { return [] }
         let gone = Set(m.removed)
@@ -146,7 +146,7 @@ final class SyncCoordinator: ObservableObject {
     // ---- watching the agent folder ----
     private var docsWatch: Task<Void, Never>?
     private var docsStamp = ""
-    /// Agents add log entries and docs while the app runs; notice that and republish so the phone stays current.
+    /// Agents add log entries and docs while the app runs; notice that and republish so the companion stays current.
     private func startDocsWatch() {
         guard docsWatch == nil else { return }
         docsWatch = Task { [weak self] in
@@ -167,7 +167,7 @@ final class SyncCoordinator: ObservableObject {
         if s != docsStamp { let first = docsStamp.isEmpty; docsStamp = s; if !first { requestPublish(after: 3) } }
     }
 
-    /// The current phone snapshot; the iCloud publish and the agent folder both build from this.
+    /// The current companion snapshot; the iCloud publish and the agent folder both build from this.
     func currentSnapshots() -> (projects: [ProjectSnapshot], portfolio: PortfolioSnapshot)? {
         guard let m = model, !m.projects.isEmpty else { return nil }
         return SnapshotBuilder.build(

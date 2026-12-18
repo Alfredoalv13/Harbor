@@ -8,7 +8,7 @@ public protocol SnapshotStore: Sendable {
     func delete(_ records: [(kind: SnapshotRecord.Kind, name: String)]) async throws
 }
 
-/// The Marketing hub's copy for the phone. `stable` is what the change hash is taken from (it leaves out the build time).
+/// The Marketing hub's copy for the companion. `stable` is what the change hash is taken from (it leaves out the build time).
 public struct MarketingBlob: Sendable {
     public var payload: Data; public var stable: Data
     public init(payload: Data, stable: Data) { self.payload = payload; self.stable = stable }
@@ -44,11 +44,11 @@ public actor SnapshotPublisher {
             let d = try enc.encode(p)
             out.append(SnapshotRecord(kind: .project, name: SnapshotRecord.projectName(p.id), schema: SnapshotSchema.version, hash: hash(d), updatedAt: now, payload: d))
         }
-        for d in docs {   // Portfolio-type records named docs.<id>, like the phone's edits.<device> ones
+        for d in docs {   // Portfolio-type records named docs.<id>, like the companion's edits.<device> ones
             let data = try enc.encode(d)
             out.append(SnapshotRecord(kind: .portfolio, name: SnapshotRecord.docsName(d.projectId), schema: SnapshotSchema.version, hash: hash(data), updatedAt: now, payload: data))
         }
-        if let m = marketing {   // the Marketing hub's phone copy: opaque bytes here, so HarborSync needs no knowledge of it
+        if let m = marketing {   // the Marketing hub's companion copy: opaque bytes here, so HarborSync needs no knowledge of it
             out.append(SnapshotRecord(kind: .portfolio, name: SnapshotRecord.marketingName, schema: SnapshotSchema.version, hash: hash(m.stable), updatedAt: now, payload: m.payload))
         }
         var stable = portfolio; stable.generatedAt = .distantPast
@@ -76,6 +76,6 @@ public actor SnapshotPublisher {
         return PublishResult(saved: changed.count, deleted: gone.count, unchanged: all.count - changed.count)
     }
 
-    /// Forget what was published, so the next publish sends everything again (used after "forget this iPhone" or an iCloud account change).
+    /// Forget what was published, so the next publish sends everything again (used after "forget this device" or an iCloud account change).
     public func reset() { published = [:]; prepared = false; try? FileManager.default.removeItem(at: stateURL) }
 }

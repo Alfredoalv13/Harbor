@@ -6,7 +6,7 @@ import HarborMarketing
 @MainActor
 final class MarketingModel: ObservableObject {
     @Published private(set) var data: MarketingData { didSet { onChange?() } }
-    /// Tells the phone sync that the hub changed.
+    /// Tells the companion sync that the hub changed.
     var onChange: (() -> Void)?
     @Published var notice = ""                       // the last import or action result
     @Published var feedProblem: String?

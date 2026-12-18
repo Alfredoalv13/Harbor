@@ -5,22 +5,22 @@ final class SnapshotTests: XCTestCase {
     func data() -> MarketingData {
         var d = MarketingData()
         for n in 1...279 {
-            var i = Idea(id: String(format: "LU-%03d", n), app: "Lumen", hook: "Hook \(n)", brief: String(repeating: "A long story brief sentence. ", count: 120), proof: "proof", status: n % 5 == 0 ? .ready : .idea)
+            var i = Idea(id: String(format: "SP-%03d", n), app: "Sprout", hook: "Hook \(n)", brief: String(repeating: "A long story brief sentence. ", count: 120), proof: "proof", status: n % 5 == 0 ? .ready : .idea)
             i.versions = [IdeaVersion(kind: .video, state: .made, file: "/Users/me/Desktop/secret/clip.mov")]
             i.takes = [Take(n: 1, file: "/Users/me/Desktop/HarborContent/raw/\(i.id)_x_take1.mov", at: Date())]
             d.ideas.append(i)
         }
-        for n in 0..<400 { d.log.append(PostLogEntry(date: Date().addingTimeInterval(Double(-n) * 3600), channel: .instagram, accountID: "instagram-lumen", ideaID: "LU-001", link: "https://x/\(n)", caption: String(repeating: "c", count: 400), metrics: ["d7": Metrics(views: n)])) }
+        for n in 0..<400 { d.log.append(PostLogEntry(date: Date().addingTimeInterval(Double(-n) * 3600), channel: .instagram, accountID: "instagram-sprout", ideaID: "SP-001", link: "https://x/\(n)", caption: String(repeating: "c", count: 400), metrics: ["d7": Metrics(views: n)])) }
         return d
     }
     func testSnapshotStaysUnderTheRecordLimitAndKeepsNoFilePaths() throws {
         let s = MarketingSnapshot.build(data())
         let bytes = try s.data()
         XCTAssertLessThanOrEqual(bytes.count, MarketingSnapshot.maxBytes)
-        XCTAssertEqual(s.ideas.count, 279, "every idea reaches the phone")
+        XCTAssertEqual(s.ideas.count, 279, "every idea reaches the companion copy")
         let text = String(decoding: bytes, as: UTF8.self)
         XCTAssertFalse(text.contains("/Users/me"), "file paths stay on the Mac")
-        XCTAssertTrue(text.contains("LU-001_x_take1.mov"))
+        XCTAssertTrue(text.contains("SP-001_x_take1.mov"))
         XCTAssertEqual(try MarketingSnapshot.decode(bytes)?.data(), bytes, "survives the round trip")
     }
     func testStableDataIgnoresBuildTime() throws {
@@ -31,7 +31,7 @@ final class SnapshotTests: XCTestCase {
     }
     func testQueueAndFileNamesTravel() {
         let s = MarketingSnapshot.build(data())
-        XCTAssertEqual(s.queue.first, "LU-005"); XCTAssertEqual(s.fileNames["LU-005"], "LU-005_hook-5_take2.mov")
+        XCTAssertEqual(s.queue.first, "SP-005"); XCTAssertEqual(s.fileNames["SP-005"], "SP-005_hook-5_take2.mov")
     }
 }
 

@@ -11,7 +11,20 @@ Everything runs locally. Your keys live in the macOS Keychain, scans are read-on
 
 ## Screenshots
 
-Screenshots of the three Landscape views, Home and the Marketing desk will live in `docs/images/` and be linked here before the first release. Until then, run `cd landscape && npm ci && npm run dev` to see the three scenes in your browser with a fictional sample portfolio.
+These use the built-in sample portfolio and demo content, so nothing here is real data.
+
+| | |
+|---|---|
+| ![Archipelago view with the first-run tour](docs/images/04-archipelago-tour.jpg) | ![Container port view](docs/images/05-container-port.jpg) |
+| **Archipelago**: every project is an island, with badges for what needs you. | **Container port**: projects as container stacks, a pipeline at a glance. |
+| ![Small town view](docs/images/06-small-town.jpg) | ![Home](docs/images/07-home.png) |
+| **Small town**: buildings with smoke, flags and lamps. | **Home**: what needs you first, and how every project is moving. |
+| ![App dashboard](docs/images/08-app-dashboard.png) | ![Marketing desk in demo mode](docs/images/09-marketing-demo.png) |
+| **App dashboards**: health, what needs attention, tasks and notes. | **Marketing**: ideas, calendar, posts and numbers, shown here in demo mode. |
+
+The first launch opens a short, skippable tour:
+
+![Welcome screen](docs/images/01-welcome.png)
 
 ## What is inside
 

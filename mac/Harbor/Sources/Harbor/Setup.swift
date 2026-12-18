@@ -37,7 +37,7 @@ extension AppModel {
         c["scannedAt"] = config.scannedAt.map { ISO8601DateFormatter().string(from: $0) } ?? NSNull()
         c["scanError"] = scanError ?? NSNull()
         c["wizardDone"] = true   // the web page must never open its own wizard
-        send("bc.setConfig(\(jsLit(c)))")
+        send("hb.setConfig(\(jsLit(c)))")
     }
 
     /// Reports what is connected right now. Keys are never sent, only whether one is stored.
@@ -55,7 +55,7 @@ extension AppModel {
         for id in ["lemonsqueezy", "stripe", "plausible", "ga"] { info[id] = status(id, stored.contains(id), "Key saved in the Keychain.", "No key saved.") }
         sourceInfo = info
         let out: [String: Any] = info.mapValues { ["status": $0.status, "detail": $0.detail] }
-        send("bc.setSources(\(jsLit(out)))")
+        send("hb.setSources(\(jsLit(out)))")
     }
 
     func detectGitHub() {
@@ -75,7 +75,7 @@ extension AppModel {
             let r = await ConnectionTester().test(id, ref: ref, root: root)
             testResults[id] = r
             if id == "github" { ghAuthed = r.ok && !Keychain.stored().contains("github") ? true : ghAuthed }
-            send("bc.testResult(\(jsLit(id)), \(r.ok), \(jsLit(r.message)))")
+            send("hb.testResult(\(jsLit(id)), \(r.ok), \(jsLit(r.message)))")
             pushSources()
         }
     }
@@ -154,7 +154,7 @@ extension AppModel {
                 self.scanError = result; self.pushConfig(scanError: result); self.pushSources()
                 if result == nil, after != before {
                     // Update the page's data in place so an open wizard or dashboard keeps its place; the scene reloads once nothing is on top of it.
-                    if let raw = String(data: after ?? Data(), encoding: .utf8), raw.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("[") { self.send("bc.setProjects(\(raw))") }
+                    if let raw = String(data: after ?? Data(), encoding: .utf8), raw.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("[") { self.send("hb.setProjects(\(raw))") }
                     if reload { self.reloadPending = true; self.applyPendingReload() }
                 }
                 _ = quiet

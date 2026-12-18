@@ -196,7 +196,7 @@ public enum SuggestionIntake {
             var ideas: [Idea] = [], warnings: [String] = []
             var scratch = MarketingData(); scratch.apps = d.apps
             for (n, r) in rows.enumerated() {
-                guard let id = (r["id"] as? String)?.trimmingCharacters(in: .whitespaces).uppercased(), id.range(of: ideaIDPattern, options: .regularExpression) != nil else { return bad("idea \(n + 1): id must look like LU-001.") }
+                guard let id = (r["id"] as? String)?.trimmingCharacters(in: .whitespaces).uppercased(), id.range(of: ideaIDPattern, options: .regularExpression) != nil else { return bad("idea \(n + 1): id must look like SP-001.") }
                 guard !ideas.contains(where: { $0.id == id }) else { return bad("idea \(id) appears twice in this request.") }
                 if let h = r["hook"] as? String, h.count > 500 { return bad("idea \(id): hook is longer than 500 characters.") }
                 scratch.ideas = []
