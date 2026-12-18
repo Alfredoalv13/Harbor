@@ -1,6 +1,6 @@
 import Foundation
 
-/// The contract between the Mac app (writer) and the iPhone app (reader). Foundation only, so both can use it.
+/// The contract between the Mac app (writer) and the companion app (reader). Foundation only, so both can use it.
 /// Rules: the Mac is the only writer of snapshots; nothing here may contain keys, source code, file paths,
 /// customer data or full transcripts. Bump `SnapshotSchema.version` for any change a reader must know about.
 public enum SnapshotSchema {
@@ -64,7 +64,7 @@ public struct TrafficSnapshot: Codable, Equatable, Sendable {
         self.sources = sources; self.bounceRate = bounceRate; self.avgVisitSeconds = avgVisitSeconds }
 }
 
-/// One project as the phone sees it. `nil` for prs, revenue and traffic means "not connected", never zero.
+/// One project as the companion sees it. `nil` for prs, revenue and traffic means "not connected", never zero.
 public struct ProjectSnapshot: Codable, Equatable, Sendable {
     public var id: String
     public var name: String
@@ -107,13 +107,13 @@ public struct ProjectSnapshot: Codable, Equatable, Sendable {
 
 public struct NodeSnapshot: Codable, Equatable, Sendable {
     public var id: String; public var projectId: String; public var kind: String; public var text: String; public var status: String
-    // Added with phone editing; optional so older snapshots still decode.
+    // Added with companion editing; optional so older snapshots still decode.
     public var detail: String?; public var area: String?; public var tag: String?
     public init(id: String, projectId: String, kind: String, text: String, status: String, detail: String? = nil, area: String? = nil, tag: String? = nil) {
         self.id = id; self.projectId = projectId; self.kind = kind; self.text = text; self.status = status; self.detail = detail; self.area = area; self.tag = tag }
 }
 
-/// One change the phone made to a task or note. The phone queues these and writes them to its own record; the Mac applies each id once.
+/// One change the companion made to a task or note. The companion queues these and writes them to its own record; the Mac applies each id once.
 public struct NodeEdit: Codable, Equatable, Sendable, Identifiable {
     public enum Op: String, Codable, Sendable { case add, update, delete }
     public var id: String              // unique per edit, so applying twice is harmless
@@ -133,7 +133,7 @@ public struct NodeEdit: Codable, Equatable, Sendable, Identifiable {
         self.status = status; self.detail = detail; self.area = area; self.tag = tag; self.at = at }
 }
 
-/// What a phone stores in its `edits.<device>` record: every edit the Mac has not yet confirmed.
+/// What a companion device stores in its `edits.<device>` record: every edit the Mac has not yet confirmed.
 public struct EditBatch: Codable, Equatable, Sendable {
     public var device: String
     public var edits: [NodeEdit]
@@ -165,7 +165,7 @@ public struct PortfolioSnapshot: Codable, Equatable, Sendable {
     public var hidden: [String]
     public var removed: [String]
     public var nodes: [NodeSnapshot]       // the user's own tasks and notes
-    public var appliedEdits: [String]?     // phone edit ids the Mac has applied; the phone drops them from its queue
+    public var appliedEdits: [String]?     // companion edit ids the Mac has applied; the companion drops them from its queue
     public var manualOrder: [String]?      // the shared app order (project ids, hidden and removed excluded); nil from an older Mac
     public var manualOrderStamp: Int?      // when that order was last set, on any device; 0 = never set by hand
     public init(schema: Int = SnapshotSchema.version, minReader: Int = SnapshotSchema.minReader, generatedAt: Date, scannedAt: Date?, macName: String, appVersion: String,

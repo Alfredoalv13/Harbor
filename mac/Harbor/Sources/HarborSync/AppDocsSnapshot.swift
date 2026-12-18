@@ -1,6 +1,6 @@
 import Foundation
 
-/// One app's change log, product doc and founder's pitch as the phone sees them. Foundation only, like the rest of the snapshot contract.
+/// One app's change log, product doc and founder's pitch as the companion sees them. Foundation only, like the rest of the snapshot contract.
 /// Stored as a `Portfolio`-type record named `docs.<projectId>` (no new CloudKit schema), payload encrypted like every other record.
 public struct AppDocsSnapshot: Codable, Equatable, Sendable {
     public var projectId: String

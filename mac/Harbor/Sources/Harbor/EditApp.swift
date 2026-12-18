@@ -3,7 +3,7 @@ import AppKit
 import UniformTypeIdentifiers
 import HarborDesign
 
-/// Turns any picture the user picks into a small square PNG, so it syncs to the phone cheaply.
+/// Turns any picture the user picks into a small square PNG, so it syncs to the companion cheaply.
 enum IconImport {
     static func png(from url: URL, side: Int = 160) -> Data? {
         guard let src = NSImage(contentsOf: url), src.size.width > 0 else { return nil }

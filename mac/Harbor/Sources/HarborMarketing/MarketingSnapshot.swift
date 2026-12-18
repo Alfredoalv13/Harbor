@@ -1,6 +1,6 @@
 import Foundation
 
-/// What the iPhone and iPad see of the Marketing hub: a trimmed, read-only copy the Mac publishes as one encrypted record named `marketing`.
+/// What the companion devices see of the Marketing hub: a trimmed, read-only copy the Mac publishes as one encrypted record named `marketing`.
 /// File paths never leave the Mac, long text is cut, and the whole thing is kept under CloudKit's 1 MB record limit.
 public struct MarketingSnapshot: Codable, Equatable, Sendable {
     public static let recordName = "marketing"

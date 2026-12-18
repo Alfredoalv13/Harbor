@@ -137,7 +137,7 @@ final class AppModel: ObservableObject {
     /// Lifecycle tag the user picked per project (concept, building, launched, winding down, archived).
     @Published var lifecycle: [String: String] = (UserDefaults.standard.dictionary(forKey: "lifecycle") as? [String: String]) ?? [:] { didSet { UserDefaults.standard.set(lifecycle, forKey: "lifecycle") } }
     /// Manual order of the projects in the sidebar.
-    /// Shared with the iPhone and iPad: whichever device set the order last wins (`orderStamp`).
+    /// Shared with the companion devices: whichever device set the order last wins (`orderStamp`).
     @Published var order: [String] = UserDefaults.standard.stringArray(forKey: "sidebar.order") ?? [] { didSet { UserDefaults.standard.set(order, forKey: "sidebar.order"); if order != oldValue { sync.requestPublish() } } }
     var orderStamp: Int { get { UserDefaults.standard.integer(forKey: "sidebar.orderStamp") } set { UserDefaults.standard.set(newValue, forKey: "sidebar.orderStamp") } }
     static let stages = ["concept", "building", "launched", "winding down", "archived"]
@@ -157,7 +157,7 @@ final class AppModel: ObservableObject {
         var ids = orderedProjects.map(\.id); ids.move(fromOffsets: from, toOffset: to)
         orderStamp = OrderStamp.next(after: orderStamp); order = ids + order.filter { !ids.contains($0) }
     }
-    /// Takes an order set on the iPhone or iPad if it is newer than the Mac's. Returns whether it changed anything.
+    /// Takes an order set on the another device if it is newer than the Mac's. Returns whether it changed anything.
     @discardableResult
     func applyPhoneOrder(_ ids: [String], stamp: Int) -> Bool {
         guard stamp > orderStamp else { return false }
@@ -232,7 +232,7 @@ final class AppModel: ObservableObject {
         send("bc.setNode(\(js(id)), { \(parts.joined(separator: ", ")) })")
     }
     func deleteNode(_ id: String) { send("bc.deleteNode(\(js(id)))") }
-    /// Applies one task or note change made on the phone.
+    /// Applies one task or note change made on the companion.
     /// Returns false when the edit could not be applied (scene not loaded, project gone, node id already taken).
     @discardableResult
     func applyPhoneEdit(_ e: NodeEdit) -> Bool {
@@ -290,7 +290,7 @@ final class AppModel: ObservableObject {
         mapping[id] = m; saveMapping(); refreshMetrics()
         if overridesJSON() != lastOverrides, !config.root.isEmpty { rescan(quiet: true) }
     }
-    // ---- name and icon edits: the user's own, kept in Application Support and sent to the phone ---------------------
+    // ---- name and icon edits: the user's own, kept in Application Support and sent to the companion ---------------------
     func loadIcons() {
         var d: [String: Data] = [:]
         for f in (try? FileManager.default.contentsOfDirectory(at: AppPaths.icons, includingPropertiesForKeys: nil)) ?? [] where f.pathExtension == "png" {

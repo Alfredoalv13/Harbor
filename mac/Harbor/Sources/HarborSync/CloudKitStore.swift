@@ -53,9 +53,9 @@ public struct CloudKitStore: SnapshotStore {
         for (_, r) in result.deleteResults { if case .failure(let e) = r, (e as? CKError)?.code != .unknownItem { throw e } }
     }
 
-    // ---- phone edits ----
+    // ---- companion edits ----
 
-    /// The phone writes one record of its own, so the Mac never has two writers on a record. Same record type as the portfolio, so no new schema is needed.
+    /// The companion writes one record of its own, so the Mac never has two writers on a record. Same record type as the portfolio, so no new schema is needed.
     public func saveEdits(_ batch: EditBatch) async throws {
         try await prepare()
         let data = try SnapshotCoding.encoder.encode(batch)

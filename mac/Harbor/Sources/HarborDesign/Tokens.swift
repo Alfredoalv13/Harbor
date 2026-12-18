@@ -5,7 +5,7 @@ import UIKit
 import AppKit
 #endif
 
-/// Ember palette and shared metrics. One source for the Mac and iPhone apps.
+/// Ember palette and shared metrics. One source for the Mac and companion apps.
 /// Values mirror landscape/src/tokens.css and the design canvas; label color on orange is near-black on purpose (white fails contrast).
 public enum HarborColor {
     static func dyn(_ light: UInt32, _ dark: UInt32) -> Color {

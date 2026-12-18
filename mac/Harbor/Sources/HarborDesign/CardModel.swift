@@ -1,6 +1,6 @@
 import Foundation
 
-/// Neutral input so both apps can feed the same card logic. The Mac maps its scan; the iPhone maps its snapshot.
+/// Neutral input so both apps can feed the same card logic. The Mac maps its scan; the companion device maps its snapshot.
 public struct HarborProjectInput: Equatable, Sendable {
     public var id: String, name: String, kind: String, stage: String
     public var claude: Int, tasks: Int, prs: Int?, ci: String, dirty: Bool, hasRepo: Bool

@@ -17,7 +17,7 @@ final class SnapshotTests: XCTestCase {
         let s = MarketingSnapshot.build(data())
         let bytes = try s.data()
         XCTAssertLessThanOrEqual(bytes.count, MarketingSnapshot.maxBytes)
-        XCTAssertEqual(s.ideas.count, 279, "every idea reaches the phone")
+        XCTAssertEqual(s.ideas.count, 279, "every idea reaches the companion copy")
         let text = String(decoding: bytes, as: UTF8.self)
         XCTAssertFalse(text.contains("/Users/me"), "file paths stay on the Mac")
         XCTAssertTrue(text.contains("LU-001_x_take1.mov"))
