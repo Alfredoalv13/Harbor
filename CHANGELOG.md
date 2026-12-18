@@ -4,9 +4,16 @@ All notable changes to Harbor are listed here. The format follows [Keep a Change
 
 ## [Unreleased]
 
+### Fixed
+- The 3D scene and the app could not talk to each other, so the first-run tour never started and sample data never loaded. The message channel is named consistently now (found by launching the built app).
+- The Archipelago view showed empty sea with the sample portfolio, because its islands are built from the data the scene starts with. The sample now loads with the scene.
+- Closing the tour and replaying a chapter could leave no way back; the Resume chip now appears whenever there is a place to resume.
+- Marketing empty state no longer refers to a specific studio's idea file.
+
 ### Added
 - Continuous integration: type-check and build the 3D scene, build the Mac app and run its tests on every pull request.
 - This changelog, and README screenshots.
+- Sample dates move with the clock, so the sample portfolio never looks stale.
 
 ### Changed
 - Reworded leftover companion-device wording in code comments. No behaviour change.

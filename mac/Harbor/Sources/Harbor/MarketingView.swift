@@ -175,7 +175,7 @@ struct LibraryTab: View {
             if mk.data.ideas.isEmpty {
                 MKPanel { VStack(alignment: .leading, spacing: 8) {
                     Text("No ideas yet").font(.system(size: 15, weight: .bold)).foregroundStyle(HarborColor.text)
-                    Text("Import the content studio's ideas.json (the 279 ideas) so nothing is retyped, or add one by hand. Re-importing is safe: ideas already here keep their status, flags and versions.").font(.system(size: 12.5)).foregroundStyle(HarborColor.textSecondary)
+                    Text("Import an ideas.json file so nothing is retyped, or add one by hand, or press Demo to look around. Re-importing is safe: ideas already here keep their status, flags and versions.").font(.system(size: 12.5)).foregroundStyle(HarborColor.textSecondary)
                     HStack { Button("Choose ideas.json…") { pickFile() }.buttonStyle(HarborButtonStyle()); Button("Show me demo content") { mk.setDemo(true) }.buttonStyle(HarborButtonStyle(primary: false)) }
                 } }
             } else {
@@ -186,7 +186,7 @@ struct LibraryTab: View {
         .sheet(isPresented: $creating) { NewIdeaSheet(mk: mk) { editing = $0 } }
     }
     private func pickFile() {
-        let p = NSOpenPanel(); p.allowedContentTypes = [.json]; p.allowsMultipleSelection = false; p.message = "Choose the content studio's ideas.json"
+        let p = NSOpenPanel(); p.allowedContentTypes = [.json]; p.allowsMultipleSelection = false; p.message = "Choose an ideas.json file"
         if p.runModal() == .OK, let u = p.url { mk.importIdeas(from: u) }
     }
 }

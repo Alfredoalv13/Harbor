@@ -57,7 +57,8 @@ struct WebScene: NSViewRepresentable {
     /// The scan this Mac produced (empty list before the first scan), injected before the page runs so the scene never shows another machine's data.
     static func projectsScript() -> WKUserScript {
         let raw = (try? String(contentsOf: AppPaths.projectsJSON, encoding: .utf8)) ?? "[]"
-        let json = raw.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("[") ? raw : "[]"
+        var json = raw.trimmingCharacters(in: .whitespacesAndNewlines).hasPrefix("[") ? raw : "[]"
+        if json.trimmingCharacters(in: .whitespacesAndNewlines) == "[]", AppModel.sampleWanted() { json = SampleScan.json }   // first launch: the fictional portfolio
         return WKUserScript(source: "window.__HB_PROJECTS__ = \(json);", injectionTime: .atDocumentStart, forMainFrameOnly: true)
     }
 

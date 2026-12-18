@@ -4,12 +4,12 @@ import { labelVars } from "./labels";
 
 /*
  * Bridge for the native Mac shell (WKWebView). When the page runs inside the app it hides its own web UI
- * (`html.embed`), posts state to Swift through `webkit.messageHandlers.bc`, and exposes `window.bc` so Swift
- * can drive the scene: bc.setView('port'), bc.select('lumen'), bc.setHour(21), bc.setFilter('pr', false) ...
+ * (`html.embed`), posts state to Swift through `webkit.messageHandlers.hb`, and exposes `window.hb` so Swift
+ * can drive the scene: hb.setView('port'), hb.select('lumen'), hb.setHour(21), hb.setFilter('pr', false) ...
  */
 type Handler = { postMessage: (m: unknown) => void };
-const w = window as unknown as { webkit?: { messageHandlers?: { bc?: Handler } }; bc?: unknown };
-const native = w.webkit?.messageHandlers?.bc;
+const w = window as unknown as { webkit?: { messageHandlers?: { hb?: Handler } }; hb?: unknown };
+const native = w.webkit?.messageHandlers?.hb;
 const embed = !!native || new URLSearchParams(location.search).has("embed");
 
 if (embed) document.documentElement.classList.add("embed");
@@ -24,7 +24,7 @@ export const postNative = (m: unknown) => { try { native?.postMessage(m); } catc
 export const inApp = !!native;
 const post = (m: unknown) => { try { native?.postMessage(m); } catch { /* not in the app */ } };
 
-w.bc = {
+w.hb = {
   setView: (v: ViewId) => useStore.getState().setView(v),
   select: (id: string | null) => useStore.getState().select(id),
   setHour: (h: number) => useStore.getState().setHour(h),

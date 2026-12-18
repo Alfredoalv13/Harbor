@@ -103,14 +103,15 @@ struct OnboardingProgress: Equatable {
     var dismissed = false           // "Skip for good": no chip, no auto start
     var resumeStep: String?         // "Resume later": the step to come back to
     var depth: TourDepth = .full
+    var welcomeSeen = false         // the welcome screen has been answered (tour, sample data, setup or skip)
     var chipEnabled = true          // Settings: show the Take the tour chip on Home
     var sampleData = true           // Settings: show sample data until a folder is connected
 
-    var shouldAutoStart: Bool { !completed && !dismissed && resumeStep == nil }
-    var chipVisible: Bool { chipEnabled && !completed && !dismissed }
+    var shouldAutoStart: Bool { !completed && !dismissed && !welcomeSeen && resumeStep == nil }
+    var chipVisible: Bool { chipEnabled && !dismissed && (!completed || resumeStep != nil) }
 
     enum Key {
-        static let completed = "onboarding.completed", dismissed = "onboarding.dismissed", resume = "onboarding.resume"
+        static let completed = "onboarding.completed", dismissed = "onboarding.dismissed", resume = "onboarding.resume", seen = "onboarding.welcomeSeen"
         static let depth = "onboarding.depth", chip = "onboarding.chip", sample = "onboarding.sample"
     }
     static func register(in d: UserDefaults = .standard) {
@@ -120,11 +121,11 @@ struct OnboardingProgress: Equatable {
         register(in: d)
         return OnboardingProgress(completed: d.bool(forKey: Key.completed), dismissed: d.bool(forKey: Key.dismissed),
                                   resumeStep: d.string(forKey: Key.resume).flatMap { Tour.step($0) }?.id,
-                                  depth: TourDepth(rawValue: d.string(forKey: Key.depth) ?? "") ?? .full,
+                                  depth: TourDepth(rawValue: d.string(forKey: Key.depth) ?? "") ?? .full, welcomeSeen: d.bool(forKey: Key.seen),
                                   chipEnabled: d.bool(forKey: Key.chip), sampleData: d.bool(forKey: Key.sample))
     }
     func save(to d: UserDefaults = .standard) {
-        d.set(completed, forKey: Key.completed); d.set(dismissed, forKey: Key.dismissed)
+        d.set(completed, forKey: Key.completed); d.set(dismissed, forKey: Key.dismissed); d.set(welcomeSeen, forKey: Key.seen)
         if let r = resumeStep { d.set(r, forKey: Key.resume) } else { d.removeObject(forKey: Key.resume) }
         d.set(depth.rawValue, forKey: Key.depth); d.set(chipEnabled, forKey: Key.chip); d.set(sampleData, forKey: Key.sample)
     }
@@ -142,6 +143,7 @@ final class OnboardingController: ObservableObject {
     @Published private(set) var progress: OnboardingProgress { didSet { if progress != oldValue { progress.save(to: defaults) } } }
     weak var model: AppModel?
     private let defaults: UserDefaults
+    private var autoStarted = false   // the welcome screen opens at most once per launch, even if the scene reloads
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -154,16 +156,17 @@ final class OnboardingController: ObservableObject {
     var chipVisible: Bool { progress.chipVisible && !isActive }
     var resumeStep: TourStep? { progress.resumeStep.flatMap { Tour.step($0) } }
     func setChipEnabled(_ on: Bool) { progress.chipEnabled = on }
-    func setSampleData(_ on: Bool) { progress.sampleData = on }
+    func setSampleData(_ on: Bool) { progress.sampleData = on; if on { model?.loadSampleIfEmpty() } else { model?.clearSample() } }
 
     /// First launch with nothing set up. Returns whether the welcome screen took over.
     @discardableResult
     func autoStartIfFirstRun() -> Bool {
         guard progress.shouldAutoStart else { return false }
-        screen = .welcome; return true
+        if autoStarted { return true }
+        autoStarted = true; screen = .welcome; return true
     }
     /// Forget what the user did (completed, skipped, resume point) without showing anything.
-    func resetProgress() { progress.completed = false; progress.dismissed = false; progress.resumeStep = nil }
+    func resetProgress() { progress.completed = false; progress.dismissed = false; progress.welcomeSeen = false; progress.resumeStep = nil }
     /// Replay from Help or Settings: starts again at the welcome screen.
     func replay() { progress.completed = false; progress.dismissed = false; progress.resumeStep = nil; leaveOpen = false; screen = .welcome }
     /// Replay one chapter from Help, always with the full tour so every step is there.
@@ -177,15 +180,15 @@ final class OnboardingController: ObservableObject {
         if let r = resumeStep { progress.resumeStep = nil; show(r.id) } else { screen = .welcome }
     }
 
-    func chooseDepth() { leaveOpen = false; screen = .depth }
+    func chooseDepth() { leaveOpen = false; progress.welcomeSeen = true; screen = .depth }
     func begin(_ depth: TourDepth) {
         progress.depth = depth; progress.resumeStep = nil
         model?.loadSampleIfEmpty()
         if let first = Tour.steps(for: depth).first { show(first.id) }
     }
     /// "Just connect": no tour, straight to setup.
-    func connectOnly() { close(); model?.openWizard("folders") }
-    func trySampleData() { close(); model?.loadSample() }
+    func connectOnly() { progress.welcomeSeen = true; close(); model?.openWizard("folders") }
+    func trySampleData() { progress.welcomeSeen = true; progress.sampleData = true; close(); model?.loadSampleIfEmpty() }
 
     func next() {
         guard case let .tour(id) = screen else { return }
@@ -203,11 +206,12 @@ final class OnboardingController: ObservableObject {
     /// "Resume later": remember the step; Home keeps a chip that returns here.
     func resumeLater() {
         if case let .tour(id) = screen { progress.resumeStep = id }
+        progress.welcomeSeen = true
         leaveOpen = false; close(); model?.loadSampleIfEmpty()
     }
     /// "Skip for good": no chip, no auto start. Replay stays in Help.
     func skipForGood() {
-        progress.dismissed = true; progress.resumeStep = nil
+        progress.dismissed = true; progress.welcomeSeen = true; progress.resumeStep = nil
         leaveOpen = false; close(); model?.loadSampleIfEmpty(); model?.markSetupSeen()
     }
     func finishTour() {
@@ -236,9 +240,18 @@ extension AppModel {
             if let p = orderedProjects.first { openDashboard(p.id, tab: tab) } else { go(.apps) }
         }
     }
-    /// Shows the fictional portfolio. Does nothing once a real projects folder is chosen.
-    func loadSample() { if config.root.isEmpty { send("bc.setProjects(\(SampleScan.json))") } }
-    func loadSampleIfEmpty() { if onboarding.progress.sampleData { loadSample() } }
+    /// True while no real projects folder is chosen and the user wants the fictional portfolio.
+    static func sampleWanted() -> Bool { SetupConfig.load().root.isEmpty && OnboardingProgress.load().sampleData }
+    /// Shows the fictional portfolio when nothing real is loaded. The scene reloads, because its islands are built from the data it starts with.
+    func loadSampleIfEmpty() {
+        guard onboarding.progress.sampleData, config.root.isEmpty, projects.isEmpty else { return }
+        webView?.reloadProjects()
+    }
+    /// Takes the fictional portfolio away again (the user turned sample data off).
+    func clearSample() {
+        guard SampleScan.isSample(ids: projects.map(\.id)) else { return }
+        webView?.reloadProjects()
+    }
     /// Closing onboarding counts as having seen setup, so the plain wizard does not open on top next launch.
     func markSetupSeen() { if config.wizardDone != true { config.wizardDone = true; config.save() } }
 }

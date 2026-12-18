@@ -28,7 +28,7 @@ You are testing the new **Marketing** section of Harbor (Mac app). The goal is t
 Exit demo first. Then, in this order:
 
 1. **Truth list.** (The agent can suggest entries too; see Part 3.) Enter the approved claims, banned claims and current pricing for each app. Use real ones. Then paste three real draft hooks into **Try a draft**: one clean, one with a banned claim, one with a wrong price. The banned claim must be flagged as blocking, and the wrong price as a warning.
-2. **Library.** Click **Import ideas.json…** and choose the content studio's `ideas.json` (the 279 ideas). Check:
+2. **Library.** Click **Import ideas.json…** and choose an `ideas.json` with a few hundred ideas (or generate one). Check:
    - The import message at the top: how many were added, skipped, or noted.
    - IDs, app, category, language, hook, story brief, proof and the VERIFY and HOLD flags all look right on five random ideas, including at least two Spanish ones.
    - Import the same file again. Nothing should duplicate, and any status you changed should stay.
@@ -58,7 +58,7 @@ The feed is how an agent reads the marketing data and **suggests** changes. It c
 **Writing (`POST /v1/suggestions`).** Kinds: `ideaUpsert`, `ideaFlag`, `truthClaim`, `truthPrice`, `outreachItem`, `comment`, `draftReply`, `scheduleSuggestion`, `postRecord`, `metricUpdate`. Every response returns the suggestion id.
 
 **Test these, in order**
-1. **Ideas.** Have the agent send 20 ideas, then the 279 in batches. In **Agent feed > Suggestions from the agent**, a batch shows as one line ("N ideas, X new"). Click **Approve**. Check Library: ideas present, no duplicates. Send the same batch again: the response says `duplicateOf` or `existingIdeas`, and nothing changes.
+1. **Ideas.** Have the agent send 20 ideas, then a few hundred in batches. In **Agent feed > Suggestions from the agent**, a batch shows as one line ("N ideas, X new"). Click **Approve**. Check Library: ideas present, no duplicates. Send the same batch again: the response says `duplicateOf` or `existingIdeas`, and nothing changes.
 2. **Your changes survive.** Change one idea's status and hook by hand, clear its VERIFY flag, then have the agent re-send it with different text. Approve. Your status, hook and flags must be unchanged.
 3. **Flags.** The agent flags an idea HOLD with a reason. Approve. The idea shows HOLD, the reason is in its notes, and it can no longer be scheduled or queued. Then clear it the same way.
 4. **Truth list.** The agent adds a banned claim and a price. Approve. Paste a draft using the banned claim into **Try a draft**: it must block. Have it send the same plan with a different price: it must fail with a message, not change the price.

@@ -7,7 +7,7 @@ public struct ImportReport: Equatable, Sendable {
     public var summary: String { "Added \(added), already there \(existing), skipped \(skipped)." + (warnings.isEmpty ? "" : " \(warnings.count) notes.") }
 }
 
-/// Reads the content studio's `ideas.json`. The schema is not fixed, so field names are matched by aliases and the importer says what it could not read.
+/// Reads an `ideas.json` file. The schema is not fixed, so field names are matched by aliases and the importer says what it could not read.
 /// Accepted shapes: an array of ideas, `{"ideas": [...]}`, or an object keyed by idea id.
 /// Re-importing is safe: an idea that is already here keeps its status, flags, versions and takes.
 public enum IdeaImporter {

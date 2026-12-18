@@ -124,12 +124,12 @@ enum SceneView: String, CaseIterable, Identifiable {
 @MainActor
 final class AppModel: ObservableObject {
     @Published var projects: [Project] = [] { didSet { notifier.projectsChanged(old: SampleScan.isSample(ids: oldValue.map(\.id)) ? [] : oldValue, new: projects); sync.requestPublish() } }
-    @Published var selectedID: String? { didSet { if oldValue != selectedID { send("bc.select(\(selectedID.map { "'\($0)'" } ?? "null"))") } } }
-    @Published var view: SceneView = .archi { didSet { if oldValue != view { send("bc.setView('\(view.rawValue)')") } } }
-    @Published var hour: Double = 15 { didSet { send("bc.setHour(\(hour))") } }
-    @Published var dayCycle = false { didSet { send("bc.setAuto(\(dayCycle))") } }
-    @Published var orbit = false { didSet { send("bc.setOrbit(\(orbit))") } }
-    @Published var effects = true { didSet { send("bc.setFx(\(effects))") } }
+    @Published var selectedID: String? { didSet { if oldValue != selectedID { send("hb.select(\(selectedID.map { "'\($0)'" } ?? "null"))") } } }
+    @Published var view: SceneView = .archi { didSet { if oldValue != view { send("hb.setView('\(view.rawValue)')") } } }
+    @Published var hour: Double = 15 { didSet { send("hb.setHour(\(hour))") } }
+    @Published var dayCycle = false { didSet { send("hb.setAuto(\(dayCycle))") } }
+    @Published var orbit = false { didSet { send("hb.setOrbit(\(orbit))") } }
+    @Published var effects = true { didSet { send("hb.setFx(\(effects))") } }
     @Published var nodes: [NodeItem] = [] { didSet { if nodes != oldValue { sync.requestPublish() } } }
     @Published var hidden: [String] = [] { didSet { if hidden != oldValue { sync.requestPublish() } } }
     @Published var removed: [String] = [] { didSet { if removed != oldValue { sync.requestPublish() } } }
@@ -174,10 +174,10 @@ final class AppModel: ObservableObject {
     @Published var homeTab: HomeTab = HomeTab(rawValue: UserDefaults.standard.string(forKey: "home.tab") ?? "") ?? .compare { didSet { UserDefaults.standard.set(homeTab.rawValue, forKey: "home.tab") } }
     @Published var homeMetric: HomeMetric = HomeMetric(rawValue: UserDefaults.standard.string(forKey: "home.metric") ?? "") ?? .chats { didSet { UserDefaults.standard.set(homeMetric.rawValue, forKey: "home.metric") } }
     @Published var screenOpen = false // a full-window screen (dashboard, cards, connections) is showing in the web view
-    @Published var labels = LabelPrefs() { didSet { if oldValue != labels, let d = try? JSONEncoder().encode(labels), let j = String(data: d, encoding: .utf8) { send("bc.setLabels(\(j))") } } }
-    @Published var query = "" { didSet { if let d = try? JSONEncoder().encode(query), let j = String(data: d, encoding: .utf8) { send("bc.setQuery(\(j))") } } }
+    @Published var labels = LabelPrefs() { didSet { if oldValue != labels, let d = try? JSONEncoder().encode(labels), let j = String(data: d, encoding: .utf8) { send("hb.setLabels(\(j))") } } }
+    @Published var query = "" { didSet { if let d = try? JSONEncoder().encode(query), let j = String(data: d, encoding: .utf8) { send("hb.setQuery(\(j))") } } }
     @Published var filters: [String: Bool] = ["claude": true, "tasks": true, "pr": true, "ci": true, "dirty": true, "stale": true] {
-        didSet { for (k, v) in filters where oldValue[k] != v { send("bc.setFilter('\(k)', \(v))") } }
+        didSet { for (k, v) in filters where oldValue[k] != v { send("hb.setFilter('\(k)', \(v))") } }
     }
 
     let notifier = Notifier()
@@ -220,7 +220,7 @@ final class AppModel: ObservableObject {
         if let id { extra.append("id: \(js(id))") }
         if let area { extra.append("area: \(js(area))") }
         if let tag { extra.append("tag: \(js(tag))") }
-        send("bc.addNode(\(js(project)), \(js(text)), \(js(kind)), { \(extra.joined(separator: ", ")) })")
+        send("hb.addNode(\(js(project)), \(js(text)), \(js(kind)), { \(extra.joined(separator: ", ")) })")
     }
     func setNode(_ id: String, status: String? = nil, kind: String? = nil, text: String? = nil, detail: String? = nil, area: String? = nil) {
         var parts: [String] = []
@@ -229,9 +229,9 @@ final class AppModel: ObservableObject {
         if let s = status { parts.append("status: \(js(s))") }
         if let k = kind { parts.append("kind: \(js(k))") }
         if let a = area { parts.append(a == "product" ? "area: null" : "area: \(js(a))") }
-        send("bc.setNode(\(js(id)), { \(parts.joined(separator: ", ")) })")
+        send("hb.setNode(\(js(id)), { \(parts.joined(separator: ", ")) })")
     }
-    func deleteNode(_ id: String) { send("bc.deleteNode(\(js(id)))") }
+    func deleteNode(_ id: String) { send("hb.deleteNode(\(js(id)))") }
     /// Applies one task or note change made on the companion.
     /// Returns false when the edit could not be applied (scene not loaded, project gone, node id already taken).
     @discardableResult
@@ -248,19 +248,19 @@ final class AppModel: ObservableObject {
         }
         return true
     }
-    func hide(_ id: String) { send("bc.hide('\(id)')") }
-    func unhide(_ id: String) { send("bc.unhide('\(id)')") }
-    func removeProject(_ id: String) { send("bc.remove('\(id)')") }
-    func restore(_ id: String) { send("bc.restore('\(id)')") }
+    func hide(_ id: String) { send("hb.hide('\(id)')") }
+    func unhide(_ id: String) { send("hb.unhide('\(id)')") }
+    func removeProject(_ id: String) { send("hb.remove('\(id)')") }
+    func restore(_ id: String) { send("hb.restore('\(id)')") }
     func reveal(file: String) { NSWorkspace.shared.activateFileViewerSelecting([URL(fileURLWithPath: file)]) }
 
     /// The page loads after the UI, so anything set before it was ready (view, time, labels) is pushed again here.
     func syncToScene(webView: SceneView) {
-        if view != webView { send("bc.setView('\(view.rawValue)')") }
-        send("bc.setHour(\(hour))"); send("bc.setAuto(\(dayCycle))")
-        send("bc.setOrbit(\(orbit))"); send("bc.setFx(\(effects))")
-        if let d = try? JSONEncoder().encode(labels), let j = String(data: d, encoding: .utf8) { send("bc.setLabels(\(j))") }
-        for (k, v) in filters { send("bc.setFilter('\(k)', \(v))") }
+        if view != webView { send("hb.setView('\(view.rawValue)')") }
+        send("hb.setHour(\(hour))"); send("hb.setAuto(\(dayCycle))")
+        send("hb.setOrbit(\(orbit))"); send("hb.setFx(\(effects))")
+        if let d = try? JSONEncoder().encode(labels), let j = String(data: d, encoding: .utf8) { send("hb.setLabels(\(j))") }
+        for (k, v) in filters { send("hb.setFilter('\(k)', \(v))") }
     }
 
     func send(_ js: String) { webView?.run(js) }
@@ -268,7 +268,7 @@ final class AppModel: ObservableObject {
     func go(_ s: AppSection) {
         section = s
         switch s {
-        case .landscape: send("bc.closeScreen()")
+        case .landscape: send("hb.closeScreen()")
         case .apps: dashboardID = nil
         default: break
         }
@@ -317,9 +317,9 @@ final class AppModel: ObservableObject {
         return ok
     }
     func deleteKey(_ source: String) { Keychain.delete(source); pushKeys(); pushSources(); refreshMetrics() }
-    func home() { selectedID = nil; send("bc.home()") }
-    func openProject(_ id: String) { send("bc.openProject(\(js(id)))") }
-    func openScreen(_ kind: String) { send("bc.openScreen(\(js(kind)))") }
+    func home() { selectedID = nil; send("hb.home()") }
+    func openProject(_ id: String) { send("hb.openProject(\(js(id)))") }
+    func openScreen(_ kind: String) { send("hb.openScreen(\(js(kind)))") }
     // ---- connectors: revenue and traffic, read-only, refreshed hourly and whenever a key or mapping changes ----
     private let store = MetricsStore()
     @Published var mapping: [String: ProjectMapping] = [:]
@@ -350,7 +350,7 @@ final class AppModel: ObservableObject {
     func pushMetrics(_ list: [ProjectMetrics]) {
         let enc = JSONEncoder(); enc.dateEncodingStrategy = .iso8601
         metrics = Dictionary(list.map { ($0.projectId, $0) }, uniquingKeysWith: { a, _ in a })
-        if let d = try? enc.encode(list), let s = String(data: d, encoding: .utf8) { send("bc.setMetrics(\(s))") }
+        if let d = try? enc.encode(list), let s = String(data: d, encoding: .utf8) { send("hb.setMetrics(\(s))") }
     }
     func refreshMetrics() {
         refreshTask?.cancel(); refreshing = true
@@ -367,7 +367,7 @@ final class AppModel: ObservableObject {
             }
             for id in merged.keys where m[id]?.revenue == nil && m[id]?.traffic == nil { merged[id] = nil } // unmapped projects drop their numbers
             store.saveLatest(merged); store.appendHistory(fresh, now: Date())
-            pushMetrics(Array(merged.values)); if fresh.isEmpty { send("bc.setMetrics([])") }
+            pushMetrics(Array(merged.values)); if fresh.isEmpty { send("hb.setMetrics([])") }
             sync.requestPublish(); if !Task.isCancelled { refreshing = false }
         }
     }
@@ -377,7 +377,7 @@ final class AppModel: ObservableObject {
         scanTimer = Timer.scheduledTimer(withTimeInterval: Prefs.scanInterval, repeats: true) { [weak self] _ in Task { @MainActor in self?.rescan(quiet: true, reload: false) } }
         refreshTimer = Timer.scheduledTimer(withTimeInterval: 3600, repeats: true) { [weak self] _ in Task { @MainActor in self?.refreshMetrics() } }
     }
-    func pushKeys() { send("bc.setKeys(\((try? JSONSerialization.data(withJSONObject: Keychain.stored())).flatMap { String(data: $0, encoding: .utf8) } ?? "[]"))") }
+    func pushKeys() { send("hb.setKeys(\((try? JSONSerialization.data(withJSONObject: Keychain.stored())).flatMap { String(data: $0, encoding: .utf8) } ?? "[]"))") }
 
     func handle(_ message: [String: Any]) {
         switch message["type"] as? String {
@@ -387,7 +387,6 @@ final class AppModel: ObservableObject {
             pushKeys()
             loadMapping(fromWeb: message["mapping"])
             if config.wizardDone != true && config.root.isEmpty { if !onboarding.autoStartIfFirstRun() { wizard = "welcome" } }   // first run: onboarding, else the plain wizard
-            else if config.root.isEmpty { loadSampleIfEmpty() }
             pushMetrics(Array(store.loadLatest().values)); refreshMetrics(); startRefreshLoop()
             pushConfig(); detectGitHub(); pushSources(); if !config.root.isEmpty { rescan(quiet: true) }
             hidden = message["hidden"] as? [String] ?? []; removed = message["removed"] as? [String] ?? []
@@ -421,7 +420,7 @@ final class AppModel: ObservableObject {
                 case "cards": go(.apps)
                 default: section = .connections
                 }
-                send("bc.closeScreen()")
+                send("hb.closeScreen()")
             }
             screenOpen = false; applyPendingReload()
         case "select": selectedID = message["id"] as? String
@@ -434,7 +433,7 @@ final class AppModel: ObservableObject {
                 let delay = Double(ProcessInfo.processInfo.environment["HB_SNAP_DELAY"] ?? "8") ?? 8
                 DispatchQueue.main.asyncAfter(deadline: .now() + delay) { self.webView?.snapshot(to: out) { if ProcessInfo.processInfo.environment["HB_SNAP_QUIT"] != nil { NSApp.terminate(nil) } } }
             }
-            if sceneReady, let cam = ProcessInfo.processInfo.environment["HB_CAM"] { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.send("bc.camera(\(cam))") } }
+            if sceneReady, let cam = ProcessInfo.processInfo.environment["HB_CAM"] { DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { self.send("hb.camera(\(cam))") } }
         case "log": FileHandle.standardError.write(((message["msg"] as? String ?? "") + "\n").data(using: .utf8)!)
         default: break
         }

@@ -22,7 +22,7 @@ export const DEFAULT_LABELS: LabelPrefs = {
   mode: "smart", size: 14, height: 1, style: "glass", tint: "dark", opacity: 0.5, blur: 14, shape: "pill", icons: true, depthScale: true, contrast: false,
 };
 
-const KEY = "bc-label-prefs-v1";
+const KEY = "hb-label-prefs-v1";
 export function loadLabels(): LabelPrefs {
   try { return { ...DEFAULT_LABELS, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") }; } catch { return DEFAULT_LABELS; }
 }

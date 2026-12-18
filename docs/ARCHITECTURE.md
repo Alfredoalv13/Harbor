@@ -180,4 +180,4 @@ Go. Changes to §3.2 from real data: (1) supersede loops per `(cwd, gitBranch)`,
 3. Then `project-kickstart` for epics/sprints; M1 starts with the SQLite schema and project discovery.
 
 ## 8. Update (2026-10-15): the Mac shell exists
-Stack path C is now a working prototype: `mac/Harbor` (SwiftUI) hosts `landscape/` (React Three Fiber) in a WKWebView over a custom `bc://` scheme. Native: window, sidebar with filters and project list, view picker, time-of-day, inspector, menus. Web: only the 3D canvas and its in-scene icons. Views kept: Archipelago, Small town, Container port (city and metro removed).
+Stack path C is now a working prototype: `mac/Harbor` (SwiftUI) hosts `landscape/` (React Three Fiber) in a WKWebView over a custom `hb://` scheme. Native: window, sidebar with filters and project list, view picker, time-of-day, inspector, menus. Web: only the 3D canvas and its in-scene icons. Views kept: Archipelago, Small town, Container port (city and metro removed).

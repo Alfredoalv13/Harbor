@@ -71,7 +71,7 @@ private struct WelcomeScreen: View {
                 Text("Every project you build, in one view.").font(HarborFont.display(52)).foregroundStyle(HarborColor.text).fixedSize(horizontal: false, vertical: true)
                 Text("Harbor shows the real status of everything you are working on: commits, pull requests, open tasks, questions Claude is waiting on, revenue and traffic. It runs on your Mac and only ever reads.")
                     .font(.system(size: 17)).foregroundStyle(HarborColor.textSecondary).lineSpacing(3).frame(maxWidth: 500, alignment: .leading)
-                HStack(spacing: 8) { ForEach(["Keys stay in your Keychain", "Nothing is uploaded", "Open source, MIT"], id: \.self) { pill($0) } }
+                HStack(spacing: 8) { ForEach(["Keychain only", "Nothing uploaded", "MIT open source"], id: \.self) { pill($0) } }
                 HStack(spacing: 12) {
                     Button("Take the tour") { c.chooseDepth() }.buttonStyle(HarborButtonStyle()).keyboardShortcut(.defaultAction)
                     Button("Try it with sample data") { c.trySampleData() }.buttonStyle(HarborButtonStyle(primary: false))
@@ -81,14 +81,14 @@ private struct WelcomeScreen: View {
                     Text("You can replay this any time from Help, Harbor tour.").font(.system(size: 13)).foregroundStyle(HarborColor.textSecondary)
                 }
             }
-            .padding(.leading, 72).padding(.trailing, 40).frame(maxWidth: .infinity, alignment: .leading)
-            IslandArt().frame(width: 460).padding(.vertical, 40).padding(.trailing, 40)
+            .padding(.leading, 72).padding(.trailing, 40).frame(maxWidth: .infinity, alignment: .leading).layoutPriority(1)
+            IslandArt().frame(minWidth: 240, idealWidth: 460, maxWidth: 460).padding(.vertical, 40).padding(.trailing, 40)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(HarborColor.canvas.ignoresSafeArea())
     }
     private func pill(_ t: String) -> some View {
-        Text(t).font(.system(size: 12.5, weight: .semibold)).foregroundStyle(HarborColor.text).padding(.horizontal, 12).padding(.vertical, 7)
+        Text(t).font(.system(size: 12.5, weight: .semibold)).lineLimit(1).fixedSize().foregroundStyle(HarborColor.text).padding(.horizontal, 12).padding(.vertical, 7)
             .background(HarborColor.surface, in: Capsule()).overlay(Capsule().stroke(HarborColor.line))
     }
 }

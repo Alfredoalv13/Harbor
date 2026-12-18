@@ -25,7 +25,7 @@ Pin react 19.2.8 and @react-three/fiber 9.8.1: react 19.3 with fiber 9.8.2 blank
 ## Native Mac shell
 `mac/Harbor` is a SwiftUI app (Swift Package, macOS 14+) that hosts this bundle in a WKWebView. The web UI hides itself
 (`html.embed`), and SwiftUI provides the window, sidebar, filters, toolbar, time-of-day control and project inspector.
-Swift and the scene talk through `src/bridge.ts` (`window.bc.*` in, `webkit.messageHandlers.bc` out).
+Swift and the scene talk through `src/bridge.ts` (`window.hb.*` in, `webkit.messageHandlers.hb` out).
 ```bash
 cd landscape && npm run build
 cd ../mac/Harbor && swift build && HB_DIST=../../landscape/dist .build/debug/Harbor
